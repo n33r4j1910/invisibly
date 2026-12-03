@@ -1,0 +1,56 @@
+name: feed-watchdog
+# Tells the owner when the published threat feed is older than 48 hours.
+# Reads one file's commit date and opens/updates/closes ONE issue. Changes nothing else.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: feed-watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MAX_AGE_HOURS: '48'
+      FEED_RUNS_URL: https://github.com/n33r4j1910/invisibly-src/actions/workflows/feed.yml
+    steps:
+      - name: Check feed age
+        shell: bash
+        run: |
+          set -eu
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=feed/threat_feed.json&per_page=1" --jq '.[0].commit.committer.date // empty')
+          if [ -z "$last" ]; then
+            age_h=99999
+            last="never (no commit found for feed/threat_feed.json)"
+          else
+            age_h=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 3600 ))
+          fi
+          echo "feed last updated: $last (age ${age_h} h, limit ${MAX_AGE_HOURS} h)"
+          gh label create feed-stale --color B60205 --description "daily threat feed not updating" --force >/dev/null
+          open=$(gh issue list --label feed-stale --state open --json number --jq '.[0].number // empty')
+          if [ "$age_h" -gt "$MAX_AGE_HOURS" ]; then
+            body="The threat feed has not been updated for ${age_h} hours (limit ${MAX_AGE_HOURS} hours). Last update: ${last}.
+
+          What to do:
+          1. Open the daily feed job and look at the latest run: ${FEED_RUNS_URL}
+          2. If the run shows no steps or did not start, check GitHub Billing & plans (a billing block stops private-repo jobs).
+          3. If the run failed, open it and read the red step.
+
+          This issue closes by itself when the feed is updated again."
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body "$body"
+            else
+              gh issue create --title "Threat feed is stale" --label feed-stale --body "$body"
+            fi
+          else
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "The feed is fresh again (updated ${age_h} hours ago). Closing."
+            fi
+          fi
