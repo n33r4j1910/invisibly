@@ -1,114 +1,375 @@
 # Invisibly
 
-*Your computer can be compromised without a single virus.*
+**Your computer can be hijacked without a single virus.**
 
-**Invisibly is a silent guard for your Windows PC. It notices when something quietly changes your security settings — hijacked internet (DNS), a switched-off firewall or Defender, fake security certificates, new startup programs — and puts things right automatically.**
+## The problem nobody is watching
 
-- **Works offline.** Everything runs on your own computer. No account, no sign-in, no cloud. The only internet use is two things you can switch off: a once-a-day signed-list download and Safe Browsing (Quad9 DNS), both explained in *Offline and private by design* below.
-- **Captures nothing about you.** No name, email, files, passwords or browsing history is read or sent. No telemetry, no tracking.
-- **Nothing to manage.** You see one thing: *Protected*.
+Your PC's security isn't a brick wall. It's a set of switches. Windows has built-in locks to keep strangers out, block bad websites and keep your antivirus running.
 
-Antivirus catches known bad files. Invisibly catches the quiet changes that attacks leave behind — the ones your antivirus has nothing to scan for.
+Today's attackers don't break the wall. They flip a switch.
 
-## What it does, in plain words
+No virus is downloaded. Nothing pops up on your screen. Your antivirus often sees nothing wrong, while a stranger leaves a back door unlocked and comes and goes as they please. Windows shows, at best, a tiny warning icon that is easy to miss. This is how a PC gets taken over without a single virus, and very little on a normal PC is watching for it.
 
-Your PC has settings that keep you safe: the firewall (the gate that blocks unwanted connections), Windows Defender (Windows' built-in antivirus), and the "address book" that decides which website you reach when you type a name (DNS). Attackers know the easiest way in is often not a virus — it's quietly switching one of these off or changing it. Windows usually shows only a small warning icon that is easy to miss, and your antivirus is busy looking at files, not at the rest of your settings.
+## The solution: a bodyguard for your settings
 
-Invisibly remembers how your settings *should* look, checks them about every 30 seconds, and when something changes that you didn't change, it puts it back. If a decision really needs a person, it tells you in one clear sentence.
+Invisibly makes sure your PC's locks stay locked.
 
-Under the hood, it continuously verifies that your Windows security configuration remains trustworthy, detects unauthorized changes, and restores safe settings.
+- **It remembers how "safe" looks.** It saves a sealed snapshot of your healthy security settings and watches them around the clock.
+- **It spots tampering fast.** Changes to start-up spots are noticed within seconds. Everything else is usually noticed within a minute or two.
+- **It fixes things (Pro).** It switches your protections back on. If a fix ever breaks your internet, it undoes its own fix.
+- **Plain words.** You see one calm status: *Protected*. It only speaks up when you need to decide something, and it asks in one plain sentence.
 
-## Why Invisibly?
+Invisibly isn't something you use. It is a problem that stays solved.
 
-Antivirus looks for bad *files*. Invisibly looks for bad *changes*. Most successful attacks don't drop malware at all — they modify DNS, disable the firewall, add persistence (a way to start again after a reboot), or quietly weaken your defenses. Invisibly monitors these security controls and restores them when it's safe to do so.
+## Light on your PC
 
-**A real example:** a piece of malware doesn't need to install anything you'd notice — it just quietly disables your firewall and adds itself to Windows startup so it survives a reboot. Windows won't warn you about either change; your antivirus has nothing to scan, since no file it recognizes as malicious was ever dropped. Invisibly catches both changes within about 30 seconds and restores them automatically.
+You shouldn't notice it running.
 
-## How this helps you beyond what Windows already gives you
+| Metric    | Value                                                                                        |
+|-----------|----------------------------------------------------------------------------------------------|
+| Memory    | About 30 MB                                                                                  |
+| Processor | Under 1% when idle                                                                           |
+| Disk      | Under 20 MB                                                                                  |
+| Network   | The dashboard stays on your own PC. Internet use is limited to the three small things below. |
 
-**In plain words:** Windows already has a firewall, Defender and other protections. Invisibly doesn't replace them — it makes sure nobody has quietly switched them off. Concretely:
+## Offline
 
-- **Defender gets disabled — or told to ignore a folder** (by malware, a rogue app, or an accidental click) → Windows shows at most a small warning icon, easy to miss. *Why it matters: a switched-off or blinded antivirus is how malware gets a free pass.* Invisibly alerts you, can turn Defender back on, and removes a risky "ignore this folder" rule (a Defender exclusion) the moment it appears.
-- **A protection gets quietly switched off** — Tamper Protection (which stops other programs from turning Defender off), the shield around your Windows sign-in secrets (LSASS protection), the old unsafe SMBv1 file-sharing method → Windows doesn't announce it. *Why it matters: these are the locks attackers pick before stealing passwords or spreading to other PCs.* Invisibly notices and, where it's safe, switches them back.
-- **DNS or your hosts file gets silently redirected** — a common way to steal banking or email logins by pointing a real-looking address at a fake site → Windows does not check for this, and most antivirus products only guard the hosts file, not the rest. *Why it matters: you can type your bank's real address and still land on a copy.* Invisibly checks, continuously.
-- **Remote Desktop (RDP) gets turned on** without you doing it — a classic sign someone already has a foothold on your machine → *Why it matters: it lets a stranger control your PC from far away.* Invisibly catches it and disables it automatically.
-- **A malicious root certificate gets installed** — this lets an attacker silently read traffic you think is secure (the padlock icon still shows) → there's no Windows setting that flags this. *Why it matters: the padlock stops meaning "private".* Invisibly flags it.
-- **Something adds itself to startup, a scheduled task, or a background service** — how most malware survives a reboot → you'd otherwise have to know where to look in Task Manager. *Why it matters: it's how a bad program keeps coming back.* Invisibly checks automatically.
+*Invisibly lives on your computer. It does its watching, judging and fixing without the internet.*
 
-## Quiet by design
+We live online, and attacks are more frequent and more automated every year. A lot of today's security has moved into the cloud. It asks a server what to do, sends information about your PC to be checked, and needs a connection to do its best work. That leaves a gap:
 
-**In plain words:** Invisibly only interrupts you when a person needs to make a call. Everything else is handled without a word:
+- **Attackers often cut protection off from its cloud first.** Blocking security websites and updates is a common early step. A PC that needs the cloud to decide what is safe is weakest at exactly that moment.
+- **Your PC isn't always online.** On a plane, on weak café Wi-Fi, in an outage or on a locked-down network, cloud-reliant protection gets worse.
+- **Cloud protection means sharing.** Every lookup is a piece of information about your PC leaving your hands.
+- **A security setting doesn't need the cloud to be judged.** Whether your firewall is on, your DNS is yours, or a new program starts with Windows can all be answered on your own PC, instantly.
 
-- **Fixed on its own (where it's safe):** the changes described above, plus hidden start-up hooks and a stopped Windows Event Log (the PC's activity diary).
-- **Noted quietly:** harmless changes — a new program installed, a Wi-Fi network switch, a new Bluetooth device — are learned as normal ("accepted" into the baseline) and counted in the **This week** summary on the dashboard. No pop-up.
-- **Alerts you:** only what needs a human decision — a new user account, a new remote-access tool, a new trusted certificate, a risky browser extension, a website on the known-bad list, a cleared event log, BitLocker or Secure Boot switched off.
+Invisibly fits that gap. You are protected the same way on a plane, at home or on weak Wi-Fi, and even if someone blocks your connection on purpose.
 
-Automatic repair is a Pro feature. On Free, Invisibly detects and alerts as before.
+**What uses the internet.** Only three small things, and the protection works without any of them:
 
-## Offline and private by design
+- **A once-a-day list download (optional).** Invisibly can fetch a signed list of newly found bad programs and websites. It sends nothing back, not even who you are. Switch it off in Advanced > Protections.
+- **Safe Browsing (optional).** Your website lookups go to Quad9, a free, privacy-minded service that refuses to give out the addresses of known bad websites. Quad9 sees the website names you look up, and your internet address, like any DNS service does. It is on by default only where it can't override anyone, and is left off when you or your company set your own DNS. Switch it off any time in the dashboard.
+- **A repair safety check.** Before and after a repair that can change how your network behaves, Invisibly checks your internet still works. It makes a brief connection (no data is sent) to three public DNS services (Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9) and looks up Microsoft's connection-test name. Those services can see a connection from your internet address, like with any connection. If the internet worked before and stopped after, the old setting is put back.
 
-**In plain words:** Invisibly itself sends nothing about you. There is nothing to sign up for and nothing to collect. Two optional features use the internet and can be switched off; they are listed here.
+## Private
 
-- **Fully offline.** Watching, repairing, and stopping ransomware or crypto-miners all happen on your PC with no internet connection needed.
-- **One optional, one-way download.** Once a day Invisibly can fetch a signed list of newly found bad programs and websites. It sends nothing back — not even who you are — and you can turn it off in Advanced > Protections.
-- **Safe Browsing (Quad9 DNS), on by default where it cannot override anyone.** Your website lookups then go to Quad9 instead of your provider, so Quad9 sees those website names (and your internet address, as any DNS does). It is left off when you or your company set your own DNS. Switch it off any time in the dashboard.
-- **Never captured:** your name, email, phone, location, passwords, browsing history, documents or file contents. No device IDs, ad IDs, crash reports, usage statistics, analytics or tracking code.
-- **Stays on your device.** Every check is read, judged and stored locally in `C:\ProgramData\Invisibly`. Delete that folder after uninstalling and nothing is left.
+*No account. No sign-in. Nothing about you is collected or sent.*
+
+- **Never captured:** your name, email, phone, location, passwords, browsing history, documents or file contents.
+- **No tracking of any kind:** no device IDs, ad IDs, crash reports, usage statistics, analytics or tracking code.
+- **No cloud, no telemetry, no AI.** Everything runs on your PC.
+- **Everything stays on your device.** Every check is read, judged and saved in `C:\ProgramData\Invisibly`. After you uninstall, delete that folder and nothing is left.
 
 Full details: [Privacy Policy](privacy.html).
 
-## Please read
+## Protected
 
-Invisibly is built to help protect your PC from threats and to safeguard your privacy. It works quietly in the background, checks your settings for unwanted changes, and repairs or flags what it finds.
+*It guards the settings everything else depends on, and tells you in plain words when something changes.*
 
-No security tool can promise to catch everything. Invisibly does its best, but it can miss a threat or occasionally flag something harmless. Please use your own judgment before you act on an alert, allow an item, or reset your baseline. If you aren't sure about something, check it before you trust it.
+Invisibly works alongside your antivirus as a second layer of defense. It doesn't need to recognise a specific attack. If your security settings change in a way you didn't choose, it notices, even for attacks nobody has seen before.
 
-Invisibly supports your own good habits (updates, strong passwords, care with downloads and links). It doesn't replace them. It isn't a substitute for professional security advice or for backups of the files you can't afford to lose.
+- **Keeps your antivirus awake.** It notices when something turns Windows Defender off or tells it to ignore a folder, and turns it back on (Pro).
+- **Watches the "address book" (DNS).** Attackers can change the list that decides which website you reach, so you land on a look-alike scam page. Invisibly notices and puts it back. It does the same for the hosts file, a local list that can override the address book.
+- **Spots remote-control tools.** It alerts you when a new remote-access tool appears, and when Remote Desktop is switched on without you. Remote Desktop is turned back off automatically.
+- **Catches programs hiding in your startup list.** Malware uses startup spots, scheduled tasks and background services to come back after every restart. Invisibly watches all of them.
+- **Notices a fake security certificate.** A bad certificate lets an attacker read traffic you think is private, and the padlock still shows. Invisibly flags it.
+- **Notices protections switched off.** Tamper Protection (stops other programs from turning Defender off), the shield around your Windows sign-in secrets, and the old unsafe file-sharing method (SMBv1). Invisibly notices and, where it's safe, switches them back.
 
-**Invisibly works completely offline: its checks and repairs need no internet connection, and no personal data is collected from our side. The only internet use is the optional daily list download and Safe Browsing (Quad9 DNS), both described under Offline and private by design.**
+**A real example.** Malware doesn't need to install anything you'd notice. It turns off your firewall and adds itself to startup so it survives a restart. Windows won't warn you about either, and your antivirus has nothing to scan, because no known bad file was ever dropped. Invisibly spots both changes and puts them back.
 
-**No cloud. No telemetry. No AI. Everything runs locally.**
+**Quiet by design.** Invisibly only interrupts you when a person has to make a call.
 
-## What Invisibly is not
+- **Fixed on its own (where it's safe):** the changes above, plus hidden start-up hooks and a stopped Windows Event Log (the PC's activity diary).
+- **Noted quietly:** harmless changes, like a new program installed, a Wi-Fi network switch or a new Bluetooth device. They are accepted as normal and counted in the **This week** summary. No pop-up.
+- **Alerts you:** only what needs a human decision. A new user account, a new remote-access tool, a new trusted certificate, a risky browser extension, a website on the known-bad list, a cleared event log, BitLocker or Secure Boot switched off.
 
-**In plain words:** it is not a replacement for your antivirus.
+Automatic repair is a Pro feature. On Free, Invisibly detects and alerts as before.
 
-To be precise about scope: it's not an antivirus, an EDR (enterprise endpoint detection and response), a SIEM (a company-wide log system), a vulnerability scanner, or a network IDS (intrusion detection system) — it doesn't scan files or hunt on your network. It's a continuous endpoint *integrity* monitor: think of it as the smoke alarm for your computer's security settings, not a fire extinguisher for viruses. Use it alongside your antivirus, not instead of it.
+## Honest FAQ
+
+**Does Invisibly replace my antivirus?** No. Your antivirus checks who comes in. Invisibly makes sure nobody taped the locks open. Use them together. To be exact, Invisibly is not an antivirus, an EDR (enterprise endpoint detection and response), a SIEM (a company-wide log system), a vulnerability scanner or a network IDS (intrusion detection system). It doesn't scan files or hunt on your network. It is the smoke alarm for your computer's security settings, not a fire extinguisher for viruses.
+
+**Does it use the internet?** Three small things: a daily list of known bad websites, Safe Browsing, and a quick safety check around repairs. The protection itself works offline.
+
+**What if my PC is already infected?** Invisibly treats the way your PC looks on day one as normal. If something was already wrong then, it may not call it out. Run a full antivirus scan and clean the PC first, then install Invisibly.
 
 ## What Invisibly can not do (honest limits)
 
-**In plain words:** Invisibly makes your PC harder to quietly take over and tells you fast when something changes. It can not make a PC unhackable, and it is only one layer next to Windows Security, updates, strong passwords with two-step login, and backups.
+No security tool can promise to catch everything. Invisibly makes your PC harder to take over and tells you fast when something changes. It can not make a PC unhackable. It can miss a threat or occasionally flag something harmless, so use your own judgment before you act on an alert, allow an item or reset your baseline. It is one layer next to Windows Security, updates, strong passwords with two-step login, and backups of files you can't afford to lose. It is not a substitute for professional security advice.
 
-- **It reports changes.** Most checks compare against how your PC looked when Invisibly first saw it. If something was already weak at that moment, a check may not call it out. Where we found this to matter (for example BitLocker already switched off) it now shows a quiet warning, but not every check can.
-- **It can not stop brand-new malware, and it can not stop a program running as you from reading your own files.** The optional theft guard places fake secret files and tells you if a program touches them, and it reminds you when real keys or passwords are lying around unprotected. It warns; it does not lock your files.
-- **Website-name checks read Windows' recent lookups.** Very short-lived names, and made-up names that do not exist, can be missed. A browser that uses its own secure DNS (DNS over HTTPS, switched on inside the browser) does not put its lookups in Windows' list, so Invisibly cannot see those sites.
-- **It runs as a normal Windows program, not as a kernel driver.** It can watch Windows' list of known-dangerous drivers, put that setting back if it is switched off, and warn about a driver loaded from a user folder. It cannot stop a driver from loading, and it cannot defend against malware that already runs with kernel-level power.
-- **The fake "I am not a robot" check reads history, after the fact.** It sees a pasted command in the Windows Run box once the command has been run, and only warns. It does not read what you type anywhere else.
-- **Its own saved data is protected, not unbreakable.** The seal key is tied to your Windows account and its file can only be read by Invisibly's administrator-level program, which stops other accounts and ordinary programs running as you. Malware that you allow to run as administrator can still reach it.
+- **It reports changes.** Most checks compare against how your PC looked when Invisibly first saw it. If something was already weak at that moment, a check may not call it out. Where this matters (for example BitLocker already off) it shows a quiet warning, but not every check can.
+- **It watches settings and start-up points, not what programs do.** Attacks that change no setting are outside its scope: using Windows' own built-in tools for harm (so-called "living off the land"), stealing passwords from memory, or scanning your network. That is why it works alongside your antivirus. Where an attack does change a setting or a start-up point, our own lab tests showed Invisibly picking it up and having a real, positive effect.
+- **It is not instant for everything.** Changes to start-up spots are usually noticed within seconds. Other changes are usually noticed within a minute or two, and longer on a slow or busy PC. Ransomware is the exception. It reacts in seconds (see *Real-Time Ransomware Watch*).
+- **It can not stop brand-new malware, and it can not stop a program running as you from reading your own files.** The optional theft guard places fake secret files and tells you if a program touches them. It also reminds you when real keys or passwords are lying around unprotected. It warns. It does not lock your files.
+- **Website-name checks read Windows' recent lookups.** Very short-lived names, and made-up names that don't exist, can be missed. A browser using its own secure DNS (switched on inside the browser) doesn't put its lookups in Windows' list, so Invisibly can't see those sites.
+- **It runs as a normal Windows program, not a deep system driver.** It can watch Windows' list of known-dangerous drivers, put that setting back if it is switched off, and warn about a driver loaded from a user folder. It can't stop a driver from loading, and it can't defend against malware that already has the deepest level of control.
+- **The fake "I am not a robot" check looks at history, after the fact.** It sees a pasted command in the Windows Run box once the command has run, and only warns. It doesn't read what you type anywhere else.
+- **Its own saved data is protected, not unbreakable.** The key is tied to your Windows account, and only Invisibly's administrator-level program can read its file. That stops other accounts and ordinary programs running as you. Malware you allow to run as administrator can still reach it.
 - **Not yet independently audited.** Treat it as an extra pair of eyes, not a guarantee.
 
-*Technical detail:* saved baselines and timeline entries use one AES-256-GCM layer plus an HMAC-SHA256 signature chain, keyed by a random master key wrapped with Windows DPAPI (user scope). There is no password-based layer.
+*For the curious:* saved baselines and timeline entries use one AES-256-GCM layer plus an HMAC-SHA256 signature chain, keyed by a random master key wrapped with Windows DPAPI (user scope). There is no password-based layer.
 
-## At a glance: what makes Invisibly different
+## How Invisibly compares
 
-**The biggest difference: Invisibly works fully offline.** Its checks and repairs need no internet, no account and no cloud. Antivirus and EDR products rely on cloud lookups and online management consoles to do their best work. (Invisibly's only internet use is two optional things you can switch off: a once-a-day signed-list download and Safe Browsing.)
+**The biggest difference: Invisibly works fully offline.** Its checks and repairs need no internet, no account and no cloud. Antivirus and EDR products rely on cloud lookups and online management consoles to do their best work. (Invisibly's only internet use is three small things: a once-a-day signed-list download and Safe Browsing, both switchable, and a short repair safety check.)
 
-| | Antivirus | Windows Firewall | Enterprise EDR | **Invisibly** |
-|---|:---:|:---:|:---:|:---:|
-| Works fully offline, no account, no cloud | ⚠️ scans yes, best protection needs cloud | ✅ | ❌ cloud-managed | ✅ |
-| Scans files for known viruses | ✅ | ❌ | ✅ | ❌ *(by design, see "What Invisibly is not")* |
-| Stops unknown malware as it runs | ✅ | ❌ | ✅ | ❌ *(only ransomware, miners, fork bombs, data thieves)* |
-| Blocks network connections by rule | ⚠️ suites only | ✅ | ⚠️ | ⚠️ *(brute-force blocks, Ghost Mode)* |
-| Watches your security **settings** for tampering | ⚠️ its own settings and Windows' main switches | ❌ | ✅ with setup | ✅ |
-| Fixes settings back automatically | ⚠️ re-enables itself | ❌ | ✅ with setup | ✅ *(Pro; Free alerts only)* |
-| Works out of the box, no IT admin needed | ✅ | ✅ | ❌ | ✅ |
-| Central management for many PCs | ⚠️ business editions | ⚠️ via Group Policy | ✅ | ❌ |
-| Independently audited / certified | ✅ | ✅ | ✅ | ❌ not yet |
-| Typical memory use | 200–500 MB | <50 MB | 500 MB–2 GB | ~30 MB |
+| Capability                                       | Antivirus                                      | Windows Firewall    | Enterprise EDR   | **Invisibly**                                            |
+|--------------------------------------------------|:----------------------------------------------:|:-------------------:|:----------------:|:--------------------------------------------------------:|
+| Works fully offline, no account, no cloud        | ⚠️ scans yes, best protection needs cloud      | ✅                  | ❌ cloud-managed | ✅                                                       |
+| Scans files for known viruses                    | ✅                                             | ❌                  | ✅               | ❌ *(by design, see the FAQ)*                            |
+| Stops unknown malware as it runs                 | ✅                                             | ❌                  | ✅               | ❌ *(only ransomware, miners, fork bombs, data thieves)* |
+| Blocks network connections by rule               | ⚠️ suites only                                 | ✅                  | ⚠️               | ⚠️ *(brute-force blocks, Ghost Mode)*                    |
+| Watches your security **settings** for tampering | ⚠️ its own settings and Windows' main switches | ❌                  | ✅ with setup    | ✅                                                       |
+| Fixes settings back automatically                | ⚠️ re-enables itself                           | ❌                  | ✅ with setup    | ✅ *(Pro; Free alerts only)*                             |
+| Works out of the box, no IT admin needed         | ✅                                             | ✅                  | ❌               | ✅                                                       |
+| Central management for many PCs                  | ⚠️ business editions                           | ⚠️ via Group Policy | ✅               | ❌                                                       |
+| Independently audited / certified                | ✅                                             | ✅                  | ✅               | ❌ not yet                                               |
+| Typical memory use                               | 200–500 MB                                     | <50 MB              | 500 MB–2 GB      | ~30 MB                                                   |
 
-*This is the short version. For the full technical breakdown of all 59 monitored signals, see the detailed table below.*
+*The full breakdown of all 59 monitored signals is in the collapsible table near the end.*
 
-## Full Technical Comparison (59 Signals)
+## What Invisibly monitors
+
+Invisibly keeps an eye on everything an attacker is likely to touch first, grouped below by topic. It watches the security settings attackers target. That is 59 signals in total. Some bullets cover more than one check.
+
+**Network (20 signals)**
+
+*Your internet connection. Why it matters: change this and an attacker can send you to fake sites or listen in.*
+
+- DNS configuration (the address book that turns website names into addresses)
+- Hosts file (a local list that can quietly override that address book)
+- Proxy settings (a middleman your traffic is sent through)
+- ARP table (who is who on your local network. Spoofing it lets someone pretend to be your router)
+- Network adapters
+- WiFi SSID and network profile (public/private)
+- VPN state
+- New network devices
+- DHCP configuration (the router's hand-out of addresses)
+- DNS-over-HTTPS and IPv6 status
+- DNS server or proxy matches a signed known-bad threat feed
+- Wi-Fi safety (open or weak network, fake copy of a trusted network, changed router)
+- Website names looked up: crypto-coin mining servers (on by default); free dynamic-DNS addresses, machine-generated looking names, and risky names such as .zip/.mov, throw-away names or one-letter-off copies of famous sites (off by default)
+- Data smuggling through DNS: many long, random-looking lookups under one website (on by default, can be switched off; remembers the last 15 minutes of lookups so a quick burst is not missed)
+
+**Security Controls (16 signals)**
+
+*Windows' own protections. Why it matters: these are the first things malware tries to switch off.*
+
+- Windows Firewall
+- Windows Defender, and its exclusions (a new folder, program or file type Defender is told to ignore. Risky ones are removed automatically)
+- User Account Control (UAC, the "do you allow this?" prompt), Windows Update, System Restore and SmartScreen
+- Secure Boot and Credential Guard (protect the PC's startup and stored sign-ins)
+- BitLocker *(requires a BitLocker-capable Windows edition and a TPM, see note below)*
+- LAPS (a company-network feature. A change is simply noted quietly)
+- Windows Event Log (the PC's activity diary. A stopped log is restarted automatically)
+- Trusted root certificate authorities (a new one can enable silent HTTPS interception)
+- Far out-of-date risky apps (browser, Zoom, PDF reader... a gentle reminder to update)
+- Security settings switched off later (Defender Tamper Protection, the Windows sign-in secrets shield, old SMBv1 file sharing, Office macro safety, Windows Script Host, Windows' list of known-dangerous drivers, the Windows sign-in (NTLM) strength, the web-folder (WebDAV) client that sign-in leak attacks use. Put back automatically where that is safe)
+- Known-dangerous drivers (driver files on a published list of ones attackers use to switch off security tools. Alert only, nothing is removed)
+
+**Persistence (6 signals)**
+
+*Things that start by themselves. Why it matters: it's how a bad program keeps coming back after you restart.*
+
+- Startup entries, with each new startup program checked by its digital signature (proof of who made it) and where it lives
+- Scheduled tasks and Windows Services
+- Hidden start-up hooks (a changed sign-in shell or Userinit, a debugger planted on another program, AppInit DLLs, start-up policy entries, a driver loaded from a user folder such as Downloads or Temp, which is how attackers switch security tools off. The first three are put back automatically, a suspicious driver only raises an alert)
+- Risky browser extensions and hijacked browser settings (Chrome, Edge, Brave: add-ons installed outside the official store, changed search engine, home page or proxy)
+
+**Accounts (2 signals)**
+
+*Who can sign in to your PC. Why it matters: a secret new account is a back door.*
+
+- New user account on this PC (or the built-in Administrator account switched on)
+- New member of the Administrators group
+
+**Hardware (4 signals)**
+
+*Devices plugged into your PC. Why it matters: some gadgets pretend to be something harmless.*
+
+- Keyboard/mouse (HID) and Bluetooth devices
+- Fake keyboards: a new keyboard-type device, such as a USB gadget that pretends to be a keyboard to type commands by itself ("BadUSB")
+- Android emulators (BlueStacks, Nox, LDPlayer... optional, off by default)
+
+**Active Attacks (7 signals)**
+
+*Signs that something bad is happening right now.*
+
+- Brute force login attempts (someone guessing your password over and over), automatically blocked at the firewall
+- Remote Desktop (RDP) unexpectedly enabled, automatically disabled
+- Suspicious processes (running from Temp/Downloads/Desktop)
+- Unexpected new software installed (noted quietly, no pop-up)
+- Remote-access / tunnel tools that weren't there before (AnyDesk, TeamViewer, ngrok... the tech-support-scam step)
+- Camera or microphone used by an unsigned program, or one running from Downloads/Temp (spyware)
+- Data-thief trap: fake secret files (a fake key, a fake password list) that no honest program opens. If a program reads, changes or deletes one, you are told. With key-folder protection on, you are also told when an unknown program tries to open your browser's saved logins and cookies, your chat-app and crypto-wallet folders, your password-manager folders or your key folders (the way data thieves take over accounts). Each folder's own program (Firefox for Firefox, Discord for Discord) is never flagged. Pro also ends a program that opens 3 or more different fake files, which only a thief sweeping the PC does (see Secret-Thief Stop below). It also reminds you when real keys or passwords are lying around unprotected (file names only, never contents). On by default, can be switched off, and switching it off removes the fake files
+
+**Social Engineering (4 signals)**
+
+*Tricks designed to fool you, not the computer.*
+
+- Homoglyph domains (website names that swap in look-alike letters, like a Cyrillic "о" for an "o")
+- Unicode bidi / zero-width character attacks (hidden characters disguising a redirect)
+- Fake file extensions (e.g. `invoice.pdf.exe`)
+- Fake "I am not a robot" tricks (ClickFix): reads the Windows Run-box history and warns if a pasted download-and-run command was run. It never stores the command, and only alerts, because you may have typed it on purpose
+
+> **Note on BitLocker:** BitLocker Drive Encryption isn't available on every Windows setup. It needs a BitLocker-capable edition (Pro/Enterprise/Education) or Windows Home Device encryption, and a TPM. Where Windows cannot report the status at all, that check has nothing to report and stays quiet rather than alerting on a status it can't determine. Where Windows reports that protection is off (for example a drive that is encrypted but has no key protector), Invisibly shows a quiet warning instead of saying "enabled". Every other signal is unaffected.
+
+## Score, timeline and baseline
+
+- **Integrity Score:** one number from 0 to 100 that says how healthy your PC's protection is right now. 100 means everything is as it should be. It is based on how things are now, not on past events. For example: Firewall healthy, Defender healthy, DNS warning (-12 points), System Health 88/100.
+- **Security Timeline:** a diary of what happened and what Invisibly did about it. It can only be added to, and any edit shows, so nobody can quietly rewrite the past. For example: *14:02 DNS changed, restored. 14:03 Integrity Score 100. 14:05 RDP enabled, disabled automatically.*
+- **Baseline:** the saved snapshot of how your settings should look. Everything is compared against it, so it has to be tamper-proof. It is digitally signed so any edit shows, old copies can't be swapped back in, and the key is protected by Windows and tied to your account instead of left as a plain file. It repairs itself after harmless problems (a locked-down data folder, a stale signature from a harmless cause). A genuinely tampered program file never repairs itself. It is always shown to you instead.
+
+If the baseline is tampered with and the program file itself checks out clean, Invisibly rebuilds the baseline automatically. If the program file fails its own signature check, automatic repair switches off and you get a clear alert (dashboard banner, tray icon, notification). Nothing is fixed silently.
+
+## Ghost Mode (public Wi-Fi)
+
+On café or airport Wi-Fi, other people on the same network can try to reach your PC. Ghost Mode switches on automatically there to shut that door, and switches off when you're back on a network you trust. It only blocks incoming traffic and never touches outgoing traffic, so it can't break your internet.
+
+- Blocks risky incoming ports
+- Blocks incoming ping requests
+- Turns off Network Discovery and file sharing
+
+## Safe Browsing and the known-bad site stop
+
+**Safe Browsing.** Quad9 refuses to give out the address of websites known to spread malware or steal logins, so a bad site simply doesn't load. It is **on by default**, but only where it can't override anyone: when your PC takes its DNS from your router or provider, and is not joined to a company network. A DNS you typed in yourself, or a company one, is left alone. If the internet stops working after switching, the old setting is put back automatically. Switch it off any time in the dashboard. Once you do, it never comes back on by itself. *Honest limits:* Quad9 sees the website names you look up (it says it does not keep your IP address). Browsers with their own secure-DNS setting skip it. A brand-new bad site that isn't on any list yet is not stopped.
+
+**Known-bad site stop.** The fast bad-site check (every 2 seconds) already tells you when your PC looks up a site on the signed bad-sites list. In Pro, Invisibly also makes Windows refuse to look that **one exact name** up again for 24 hours, so it can't load. After 24 hours the block removes itself. Only that single name is affected, never a whole shared host that thousands of good sites use, and never Microsoft, Windows Update, GitHub or Invisibly's own list. Free tells you and leaves the blocking to you. *Honest limits:* it needs administrator approval. A browser with its own secure-DNS setting never asks Windows, so it is neither seen nor stopped. A page that is already open keeps working until you close it. The block is by name, so a bad site reached by its raw address is not stopped.
+
+## Keeping itself up to date (without new code)
+
+Once a day Invisibly can fetch one signed file. It holds new bad programs and websites, and a short list of tuning rules. It never downloads or runs code, and it never sends anything about you.
+
+- **The signed list** (bad programs, websites, remote-access tools, out-of-date apps) is checked against a built-in public key. A file with a wrong signature, or one older than you already have, is ignored.
+- **The rules** are only names and numbers: extra programs and sites that must never be touched, extra well-known developer tools, and stricter limits for the runaway-program and secret-thief stops. A rule can only make Invisibly **more** careful. The built-in numbers are the lowest allowed, so a rule can never make a guard trigger more easily.
+- It learns your PC on your PC too. The saved baseline accepts what you accept, and the **Allow** button teaches it about one item you own. Nothing from your PC is ever sent back to improve it.
+
+## Everyday helpers
+
+- **This week:** a plain-English summary of the last 7 days (what was found, what was fixed), worked out on your PC from the timeline.
+- **Needs your attention:** a short list of the alert-only findings worth a look (a new user account, a new remote-access tool...), each in one plain sentence.
+- **Allow ("This is mine"):** for the few alerts that can be your own doing (such as a browser add-on you built), accept that single item instead of resetting everything. It is deliberately **not** offered for anything a thief could use to hide: new keyboards, remote tools, startup entries, accounts, the secret-theft guard.
+- **Safe repairs:** before a repair that can change how the network behaves (DNS, hosts, proxy, firewall), Invisibly saves the old setting and tests the connection. If the internet worked before and stopped after the repair, the old setting is put back.
+- **No repair loops:** a repair that keeps failing waits 2, 4, 8 minutes... (up to 6 hours) before trying again, so it never hammers your PC or fills the timeline.
+- **Stopped-unexpectedly notice:** if Invisibly stopped in a way that is not a restart, a log-off or an update (for example something ended it on purpose), it tells you the next time it starts.
+- **Locked dashboard:** every request except the page itself needs a code that changes every 30 seconds (each code works for up to a minute), so another program on your PC cannot press the buttons.
+
+## Guards that act on their own
+
+Each of these guards can be switched off in Advanced > Protections. In Pro they stop the program. On Free they record it and tell you. See the safety valve at the bottom to make every guard alert-only.
+
+### Real-Time Ransomware Watch
+
+Ransomware locks your files and demands money. This watches your most important folders live (Documents, Desktop, Pictures and Downloads), not on the usual 30-second check. If a program starts scrambling files, it freezes (pauses) that program before it does more damage. Nothing is deleted, and you decide what happens next. It reacts to either of two signs of mass locking:
+
+- A **guard file** (one hidden, harmless file Invisibly places in each watched folder) being changed, renamed or deleted. Nothing legitimate does that
+- A burst of 20 or more file changes within 10 seconds
+
+On either, it measures which program is writing the most data. If that program is **not validly signed** and is not a Windows or Invisibly program, and either it touched a guard file or the changed files also look scrambled, Invisibly **pauses** it (reversible, nothing is deleted) and shows a card on the dashboard plus a tray notice:
+
+- **Stop it** ends the program. **It's fine, resume** continues it and remembers it, so it is never paused again. No answer means it stays paused.
+- Signed programs (backup tools, sync clients, archivers) and Windows itself are never paused. They only raise the alert
+- The alert comes straight away and has the highest priority, above even a tamper alert. It clears by itself once file activity settles down
+- The alert is on Free. Pausing the program is a Pro feature. It works offline: signature checks never touch the network
+- It covers these four folders on purpose. You can't change them yet, and it is deliberately not extended to a whole drive (more folders means more background noise, and Windows can start silently dropping change notifications under heavy load)
+- Guard files are hidden system files named `!0_invisibly_guard_do_not_edit.docx`. If you uninstall Invisibly they stay behind, and are safe to delete
+
+### Secret-Thief Stop
+
+A data thief sweeps a PC for anything that looks like a key, a password list or a wallet. Invisibly leaves 5 fake ones that no honest program opens. A person may open one by mistake, so one touch is only an alert. A program that opens **3 or more different** fake files in a short time is sweeping.
+
+When that program runs from a folder any user can write to (Downloads, Temp, AppData), Invisibly freezes it, ends it and records it in the timeline. It never touches Windows, Program Files, Invisibly or Defender. It only ends the program whose full file path matches the event, never another program with the same name.
+
+*Honest limits:* it only stops a thief that is still running when the next scan reads the event (about 30 seconds). A smash-and-grab that already uploaded and exited is only reported. It ends that one program, not other programs it started. The watch on real secret folders (browser, wallets, key folders) relies on Windows' Controlled Folder Access reporting the access. Windows may not report every read, so this is an extra alarm, not a lock.
+
+### Runaway-Program Stop
+
+A "fork bomb" is a program that keeps starting copies of itself, each copy starting more, until Windows runs out of room and the whole PC freezes. This stops one before that happens.
+
+Every 2 seconds Invisibly looks at the list of running programs. It acts only when at least 150 new copies of the same program started within 15 seconds **and** they started each other in a chain at least 4 generations deep. A browser opening many tabs or a build tool starting helpers does not match, because those start from one parent, a chain only 2 generations deep. Only the copies in that chain are touched. Anything already running is not. Core Windows programs (sign-in, services, Explorer and similar) and Invisibly itself are never touched.
+
+In Pro, Invisibly first freezes the whole chain so it can't start more copies, catches the copies started in the meantime, then ends them, and records it in the timeline.
+
+*Honest limit:* it runs as a normal program. A bomb that freezes the PC faster than a 2-second look, or one with the deepest level of control, can still win. It ends nothing outside the detected chain.
+
+### Hidden Crypto-Miner Pause
+
+Crypto-miners secretly use your PC's power (and electricity) to make money for someone else, leaving it slow and hot. Every 15 seconds Invisibly checks CPU use. A program is **paused** when it is unsigned, runs from a user-writable folder (Temp, Downloads, AppData, ProgramData), has no visible window, and keeps the processor heavily busy (35% or more of the whole processor) for 10 minutes straight. It gets the same Stop it / It's fine, resume card. Signed apps, programs with a window, Windows and Invisibly itself are never touched. Pro feature.
+
+## System tray
+
+The small icon near your clock tells you the state at a glance.
+
+| Color     | Status                                                                                                                                       |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| 🟢 Green  | System maintained                                                                                                                            |
+| 🟡 Yellow | Drift detected                                                                                                                               |
+| 🔴 Red    | Critical issues; a security alert (executable tamper check failed); or (highest priority) possible ransomware activity detected in real time |
+| 🔵 Blue   | Ghost Mode active                                                                                                                            |
+| ⚪ Gray   | Daemon offline, or running without admin rights (limited protection)                                                                         |
+
+## Quick start (Microsoft Store)
+
+1. **Download and install.** Open the **Microsoft Store**, search for **Invisibly** and click Install. The Store handles installation, updates and (for Pro) the subscription.
+2. **Launch.** Open Invisibly from the Start menu. On first run it creates a Windows Scheduled Task so it can run with full privileges at every login, without a permission prompt each time. Until that first elevated run, it works in monitor-only mode (it detects and alerts, but doesn't auto-repair).
+3. From then on it starts by itself at every login. No manual launch needed.
+4. **Optional, set Home WiFi:** supported through the local API (`POST /home`). It isn't a dashboard button yet.
+
+## Requirements
+
+- **Windows 10 or 11** (64-bit)
+- **Microsoft Visual C++ Redistributable 2015-2022**, the version that matches your PC (x64 or Arm64). Most PCs already have it. If Invisibly won't start on a fresh Windows install, install it from Microsoft (free)
+- **Administrator rights** for automatic repair
+
+## Dashboard
+
+The control panel. You never have to open it. It's there if you want to look. Right-click the tray icon, or open `http://127.0.0.1:12790/dashboard`.
+
+- Enable/Disable Ghost Mode
+- Run Auto-Repair
+- Reset Baseline (accept how your PC is right now as the new "normal")
+- Rollback Changes
+- Allow (accept one alert that is yours)
+- Pause Invisibly for 1 hour (it always switches itself back on)
+- Safe Browsing switch (Quad9 DNS)
+- Advanced > Protections: a switch for each optional protection
+- This week, and Needs your attention
+- Copy or save a plain-text report (the "This week" card, or the full report)
+- See which folders the ransomware watch is guarding
+- A quiet notice when a newer version of Invisibly is available
+- Verify Trust
+- Restart Daemon
+- Scan for Issues (read-only check of every signal. Changes nothing)
+
+## Free and Pro
+
+| Feature                                                    | Free | Pro (Microsoft Store subscription) |
+|------------------------------------------------------------|:----:|:----------------------------------:|
+| Detects changes to all 59 security signals                 | ✅   | ✅                                 |
+| Alerts, integrity score, trust level, dashboard            | ✅   | ✅                                 |
+| Safe Browsing (Quad9 DNS) and the signed list updates      | ✅   | ✅                                 |
+| Automatic repair of unsafe changes                         | ❌   | ✅                                 |
+| Ghost Mode (public Wi-Fi lock-down)                        | ❌   | ✅                                 |
+| Ransomware and hidden crypto-miner pause                   | ❌   | ✅                                 |
+| Runaway-program stop (fork bombs)                          | ❌   | ✅                                 |
+| Secret-thief stop (program sweeping the fake secret files) | ❌   | ✅                                 |
+| Known-bad site stop (24-hour name block)                   | ❌   | ✅                                 |
+
+## Security testing results
+
+We ran Invisibly through independent security checkers to confirm it's safe. The few warnings are the checkers being cautious about any program that, like a security tool, changes system settings.
+
+| Test platform           | Result                                                                           |
+|-------------------------|----------------------------------------------------------------------------------|
+| VirusTotal (70 engines) | 65/70 clean. 5 false positives from behavioral/AI engines                        |
+| CAPE Sandbox            | 0/100 malicious score. All behaviors are by design                               |
+| MITRE ATT&CK Mapping    | 33 techniques observed. All expected for a security tool                         |
+| Sigma Rules             | 1 HIGH, 1 MEDIUM, 3 LOW. All false positives from expected PowerShell monitoring |
+
+## Full technical comparison (59 Signals)
+
+<details>
+<summary>Click to open the full table</summary>
 
 *A "signal" is one thing Invisibly keeps an eye on. ✅ = does it as a normal part of the product, ❌ = doesn't, ⚠️ = partly, only some products, or only with extra setup. "EDR" means products such as Microsoft Defender for Endpoint or CrowdStrike. A real EDR sees far more than Invisibly (every process, file and network event); this table only compares the things Invisibly watches, and the first block shows where the others are stronger.*
 
@@ -201,312 +462,7 @@ To be precise about scope: it's not an antivirus, an EDR (enterprise endpoint de
 
 *⚠️ = partial, vendor-dependent or needs extra setup. Competitor ratings are general: they vary by product and edition.*
 
-## Security Testing Results
-
-**In plain words:** we ran Invisibly through independent security checkers to confirm it's safe. The few warnings are the checkers being cautious about any program that, like a security tool, changes system settings.
-
-Invisibly has been tested through multiple independent security platforms to verify its safety and legitimacy.
-
-| Test Platform | Result |
-|---|---|
-| VirusTotal (70 engines) | 65/70 clean — 5 false positives from behavioral/AI engines |
-| CAPE Sandbox | 0/100 malicious score — all behaviors are by design |
-| MITRE ATT&CK Mapping | 33 techniques observed — all expected for a security tool |
-| Sigma Rules | 1 HIGH, 1 MEDIUM, 3 LOW — all false positives from expected PowerShell monitoring |
-
-## What Invisibly Monitors
-
-**In plain words:** Invisibly keeps an eye on everything an attacker is likely to touch first, grouped below by topic. Each group says what it covers and why it matters.
-
-Invisibly watches the security settings that attackers target — 59 signals in total. Some bullets cover more than one check.
-
-**Network (20 signals)**
-
-*Your internet connection. Why it matters: change this and an attacker can send you to fake sites or listen in.*
-
-- DNS configuration (the address book that turns website names into addresses)
-- Hosts file (a local list that can quietly override that address book)
-- Proxy settings (a middleman your traffic is sent through)
-- ARP table (who is who on your local network — spoofing it lets someone impersonate your router)
-- Network adapters
-- WiFi SSID and network profile (public/private)
-- VPN state
-- New network devices
-- DHCP configuration (the router's hand-out of addresses)
-- DNS-over-HTTPS and IPv6 status
-- DNS server or proxy matches a signed known-bad threat feed
-- Wi-Fi safety (open or weak network, fake copy of a trusted network, changed router)
-- Website names looked up: crypto-coin mining servers (on by default); free dynamic-DNS addresses, machine-generated looking names, and risky names such as .zip/.mov, throw-away names or one-letter-off copies of famous sites (off by default)
-- Data smuggling through DNS: many long, random-looking lookups under one website (on by default, can be switched off; remembers the last 15 minutes of lookups so a quick burst is not missed)
-
-**Security Controls (16 signals)**
-
-*Windows' own protections. Why it matters: these are the first things malware tries to switch off.*
-
-- Windows Firewall
-- Windows Defender, and its exclusions (a new folder, program or file type Defender is told to ignore — risky ones are removed automatically)
-- User Account Control (UAC — the "do you allow this?" prompt), Windows Update, System Restore and SmartScreen
-- Secure Boot and Credential Guard (protect the PC's startup and stored sign-ins)
-- BitLocker *(requires a BitLocker-capable Windows edition and a TPM — see note below)*
-- LAPS (a company-network feature — a change is simply noted quietly)
-- Windows Event Log (the PC's activity diary; a stopped log is restarted automatically)
-- Trusted root certificate authorities (a new one can enable silent HTTPS interception)
-- Far out-of-date risky apps (browser, Zoom, PDF reader... - a gentle reminder to update)
-- Security settings switched off later (Defender Tamper Protection, the Windows sign-in secrets shield, old SMBv1 file sharing, Office macro safety, Windows Script Host, Windows' list of known-dangerous drivers, the Windows sign-in (NTLM) strength, the web-folder (WebDAV) client that sign-in leak attacks use - put back automatically where that is safe)
-- Known-dangerous drivers (driver files on a published list of ones attackers use to switch off security tools — alert only, nothing is removed)
-
-**Persistence (6 signals)**
-
-*Things that start by themselves. Why it matters: it's how a bad program keeps coming back after you restart.*
-
-- Startup entries, with each new startup program checked by its digital signature (proof of who made it) and where it lives
-- Scheduled tasks and Windows Services
-- Hidden start-up hooks (a changed sign-in shell or Userinit, a debugger planted on another program, AppInit DLLs, start-up policy entries, a driver loaded from a user folder such as Downloads or Temp, which is how attackers switch security tools off — the first three are put back automatically, a suspicious driver only raises an alert)
-- Risky browser extensions and hijacked browser settings (Chrome, Edge, Brave: add-ons installed outside the official store, changed search engine, home page or proxy)
-
-**Accounts (2 signals)**
-
-*Who can sign in to your PC. Why it matters: a secret new account is a back door.*
-
-- New user account on this PC (or the built-in Administrator account switched on)
-- New member of the Administrators group
-
-**Hardware (4 signals)**
-
-*Devices plugged into your PC. Why it matters: some gadgets pretend to be something harmless.*
-
-- Keyboard/mouse (HID) and Bluetooth devices
-- Fake keyboards - a new keyboard-type device, such as a USB gadget that pretends to be a keyboard to type commands by itself ("BadUSB")
-- Android emulators (BlueStacks, Nox, LDPlayer... - optional, off by default)
-
-**Active Attacks (7 signals)**
-
-*Signs that something bad is happening right now.*
-
-- Brute force login attempts (someone guessing your password over and over) — automatically blocked at the firewall
-- Remote Desktop (RDP) unexpectedly enabled — automatically disabled
-- Suspicious processes (running from Temp/Downloads/Desktop)
-- Unexpected new software installed (noted quietly, no pop-up)
-- Remote-access / tunnel tools that weren't there before (AnyDesk, TeamViewer, ngrok... - the tech-support-scam step)
-- Camera or microphone used by an unsigned program, or one running from Downloads/Temp (spyware)
-- Data-thief trap: fake secret files (a fake key, a fake password list) that no honest program opens. If a program reads, changes or deletes one, you are told. With key-folder protection on, you are also told when an unknown program tries to open your browser's saved logins and cookies, your chat-app and crypto-wallet folders, your password-manager folders or your key folders (the way data thieves take over accounts); each folder's own program (Firefox for Firefox, Discord for Discord) is never flagged. Pro also ends a program that opens 3 or more different fake files, which only a thief sweeping the PC does (see Secret-Thief Stop below). It also reminds you when real keys or passwords are lying around unprotected (file names only, never contents). On by default, can be switched off, and switching it off removes the fake files
-
-**Social Engineering (4 signals)**
-
-*Tricks designed to fool you, not the computer.*
-
-- Homoglyph domains (website names that swap in look-alike letters, like a Cyrillic "о" for an "o")
-- Unicode bidi / zero-width character attacks (hidden characters disguising a redirect)
-- Fake file extensions (e.g. `invoice.pdf.exe`)
-- Fake "I am not a robot" tricks (ClickFix): reads the Windows Run-box history and warns if a pasted download-and-run command was run. It never stores the command, and only alerts, because you may have typed it on purpose
-
-> **Note on BitLocker:** BitLocker Drive Encryption isn't available on every Windows setup — it needs a BitLocker-capable edition (Pro/Enterprise/Education) or Windows Home Device encryption, and a TPM. Where Windows cannot report the status at all, that specific check has nothing to report and stays quiet rather than alerting on a status it can't determine. Where Windows reports that protection is off (for example a drive that is encrypted but has no key protector), Invisibly shows a quiet warning instead of saying "enabled". Every other signal is unaffected.
-
-## Behavior-Based Detection
-
-**In plain words:** Invisibly doesn't need to recognise a specific attack. If your security settings change in a way you didn't choose, it notices — even for attacks nobody has seen before.
-
-Invisibly doesn't just check for known threats — it detects **any** change to your security configuration. This means Invisibly catches **unknown threats** too — not just pre-defined signatures.
-
-*One exception to the 30-second check:* ransomware can finish encrypting a folder faster than that can catch it. See **Real-Time Ransomware Watch** below — it's the one thing in Invisibly that reacts instantly instead of on the next cycle.
-
-## Integrity Score
-
-**In plain words:** one number from 0 to 100 that says how healthy your PC's protection is right now. 100 means everything is as it should be.
-
-Every system receives a score between 0 and 100 based on current state — not historical events.
-
-*Example:*
-
-- Firewall: Healthy
-- Defender: Healthy
-- DNS: Warning (-12 points)
-- System Health: 88/100
-
-## Security Timeline
-
-**In plain words:** a diary of what happened and what Invisibly did about it. Nobody can quietly edit past entries.
-
-Every event is recorded in an append-only, tamper-evident timeline.
-
-*Example:*
-
-- 14:02 — DNS changed → Restored
-- 14:03 — Integrity Score: 100
-- 14:05 — RDP enabled → Disabled automatically
-
-## Baseline Protection
-
-**In plain words:** the "baseline" is Invisibly's saved snapshot of how your settings should look. Everything is compared against it, so it has to be tamper-proof. It's locked with a digital seal, and sealed with a key that is tied to your Windows account.
-
-The baseline is:
-
-- Cryptographically signed (HMAC-SHA256 — a digital seal that breaks if anyone edits the file)
-- Versioned, with rollback protection
-- Tamper-detected
-- Signing key protected at rest with Windows DPAPI, tied to your Windows account — not stored as a plain file
-- Self-healing for infrastructure problems (a locked-down data folder, a stale signature from a benign cause); a genuinely tampered executable never self-heals — it's always surfaced to you instead
-
-If the baseline is tampered with and the executable itself checks out clean, the daemon (the background program) regenerates it automatically. If the executable itself fails its own signature check, auto-repair disables and the daemon shows a clear alert (dashboard banner, tray icon, notification) rather than fixing anything silently.
-
-## Ghost Mode (Public WiFi)
-
-**In plain words:** on café or airport Wi-Fi, other people on the same network can try to reach your PC. Ghost Mode switches on automatically there to shut that door, and switches off when you're back on a network you trust.
-
-Auto-enables on public networks, auto-disables when you're back on a trusted one. Deliberately inbound-only — it never touches outbound traffic, so it can't break your internet:
-
-- Blocks risky inbound ports
-- Blocks inbound ICMP (ping requests)
-- Disables Network Discovery and file sharing
-
-## Safe Browsing (known-bad websites fail to load)
-
-**In plain words:** Invisibly can point your PC at Quad9, a free, privacy-minded address book (DNS) that refuses to give out the address of websites known to spread malware or steal logins. A bad site then simply does not load.
-
-It is **on by default**, but only where it cannot override anyone: when your PC takes its DNS from your router or internet provider, and is not joined to a company network. A DNS you typed in yourself, or a company one, is left alone. After switching, if the internet stops working, the old setting is put back automatically. Switch it off any time in the dashboard; it is never switched back on once you decide. *Honest limits:* Quad9 sees the website names you look up (it says it does not keep your IP address); browsers that use their own secure-DNS setting skip it; a brand-new bad site that is not on any list yet is not stopped.
-
-## Known-Bad Site Stop
-
-**In plain words:** the fast bad-site check (every 2 seconds) already tells you when your PC looks up a site on the signed bad-sites list. In Pro, Invisibly now also makes Windows refuse to look that **one exact name** up again for 24 hours, so it cannot load. After 24 hours the block removes itself.
-
-Only that single name is affected, never a whole shared host that thousands of good sites use, and never Microsoft, Windows Update, GitHub or Invisibly's own list. Free tells you and leaves the blocking to you. A switch in Advanced > Protections turns it off and lifts every block at once; `C:\ProgramData\Invisibly\guard_disabled.txt` also makes every guard alert-only. *Honest limits:* it needs administrator approval; a browser with its own secure-DNS setting never asks Windows and is neither seen nor stopped; a page that is already open keeps working until you close it; the block is by name, so a bad site reached by its raw address is not stopped.
-
-## Keeping Itself Up to Date (without new code)
-
-**In plain words:** once a day Invisibly can fetch one signed file. It holds new bad programs and websites, and now also a short list of tuning rules. It never downloads or runs code, and it never sends anything about you.
-
-- **The signed list** (bad programs, websites, remote-access tools, out-of-date apps) is checked against a built-in public key. A file with a wrong signature, or an older one than you already have, is ignored.
-- **The rules** are only names and numbers: extra programs and sites that must never be touched, extra well-known developer tools, and stricter limits for the runaway-program and secret-thief stops. A rule can only make Invisibly **more** careful: the built-in numbers are the lowest allowed, so a rule can never make a guard trigger more easily.
-- It learns your PC locally too: the saved baseline accepts what you accept, and the **Allow** button teaches it about one item you own. Nothing from your PC is ever sent back to improve it.
-
-## Everyday Helpers
-
-- **This week:** a plain-English summary of the last 7 days (what was found, what was fixed), worked out on your PC from the timeline.
-- **Needs your attention:** a short list of the alert-only findings worth a look (a new user account, a new remote-access tool...), each in one plain sentence.
-- **Allow ("This is mine"):** for the few alerts that can be your own doing (such as a browser add-on you built), accept that single item instead of resetting everything. Deliberately **not** offered for anything a thief could use to hide: new keyboards, remote tools, startup entries, accounts, the secret-theft guard.
-- **Safe repairs:** before a repair that can change how the network behaves (DNS, hosts, proxy, firewall), Invisibly saves the old setting and tests the connection. If the internet worked before and stopped after the repair, the old setting is put back.
-- **No repair loops:** a repair that keeps failing waits 2, 4, 8 minutes... (up to 6 hours) before trying again, so it never hammers your PC or fills the timeline.
-- **Stopped-unexpectedly notice:** if Invisibly stopped in a way that is not a reboot, a log-off or an update (for example something ended it on purpose), it tells you the next time it starts.
-- **Locked dashboard:** every request except the page itself needs a code that changes every 30 seconds, so another program on your PC cannot press the buttons.
-
-## Real-Time Ransomware Watch
-
-**In plain words:** ransomware locks your files and demands money. This watches your most important folders live and, if a program starts scrambling files, freezes (pauses) that program before it does more damage. Nothing is deleted, and you decide what happens next.
-
-Watches Documents, Desktop, Pictures, and Downloads live — not on the usual 30-second cycle. It reacts to either of two signs of mass encryption:
-
-- A **guard file** (one hidden, harmless file Invisibly places in each watched folder) being changed, renamed or deleted — nothing legitimate does that
-- A burst of 20+ file changes within 10 seconds
-
-On either, it measures which program is writing the most data. If that program is **not validly signed** and not a Windows/Invisibly program — and either it touched a guard file, or the changed files also look encrypted — Invisibly **pauses** it (reversible, nothing is deleted) and shows a card on the dashboard plus a tray notice:
-
-- **Stop it** ends the program. **It's fine - resume** continues it and remembers it, so it is never paused again. No answer = it stays paused.
-- Signed programs (backup tools, sync clients, archivers) and Windows itself are never paused — they only raise the alert
-- Instant alert (highest priority — above even a tamper alert); auto-clears once file activity settles down
-- Pro feature. Offline: signature checks never touch the network
-- Fixed to these four folders on purpose — not user-editable yet, and deliberately not extended to a whole drive (more folders means more background noise, and Windows can start silently dropping change notifications under heavy load)
-- Guard files are hidden system files named `!0_invisibly_guard_do_not_edit.docx`. If you uninstall Invisibly they stay behind — safe to delete
-
-## Secret-Thief Stop
-
-**In plain words:** a data thief sweeps a PC for anything that looks like a key, a password list or a wallet. Invisibly leaves 5 fake ones that no honest program opens. A person may open one by mistake, so one touch is only an alert. A program that opens **3 or more different** fake files in a short time is sweeping.
-
-When that program runs from a folder any user can write to (Downloads, Temp, AppData), in Pro Invisibly freezes it, ends it and records it in the timeline. Without Pro it records and tells you. It never touches Windows, Program Files, Invisibly or Defender, and it only ends the program whose full file path matches the event, never another program with the same name. A switch in Advanced > Protections turns it off, and `C:\ProgramData\Invisibly\guard_disabled.txt` makes every process guard alert-only.
-
-*Honest limits:* it only stops a thief that is still running when the next scan reads the event (about 30 seconds). A smash-and-grab that already uploaded and exited is only reported. It ends that one program, not other programs it started. The watch on real secret folders (browser, wallets, key folders) relies on Windows' Controlled Folder Access reporting the access; Windows may not report every read, so this is an extra alarm, not a lock.
-
-## Runaway-Program Stop
-
-**In plain words:** a "fork bomb" is a program that keeps starting copies of itself, each copy starting more, until Windows runs out of room and the whole PC freezes. This stops one before that happens.
-
-Every 2 seconds Invisibly looks at the list of running programs. It acts only when at least 150 new copies of the same program started within 15 seconds **and** they started each other in a chain at least 4 generations deep. A browser opening many tabs or a build tool starting helpers does not match: those start from one parent, a chain only 2 generations deep. Only the copies in that chain are touched; anything that was already running is not. Core Windows programs (sign-in, services, Explorer and similar) and Invisibly itself are never touched.
-
-In Pro, Invisibly first freezes the whole chain so it cannot start more copies, catches the copies started in the meantime, then ends them, and records it in the timeline. Without Pro it only records and tells you. A switch in Advanced > Protections turns it off, and creating the file `C:\ProgramData\Invisibly\guard_disabled.txt` makes every process guard alert-only.
-
-*Honest limit:* it runs in user mode. A bomb that freezes the PC faster than a 2-second look, or one that runs with kernel-level power, can still win. It ends nothing outside the detected chain.
-
-## Hidden Crypto-Miner Pause
-
-**In plain words:** crypto-miners secretly use your PC's power (and electricity) to make money for someone else, leaving it slow and hot. This spots and pauses one.
-
-Every 15 seconds Invisibly checks CPU use. A program that is unsigned, runs from a user-writable folder (Temp, Downloads, AppData, ProgramData), has no visible window, and keeps the CPU heavily busy (35%+ of the whole processor) for 10 minutes straight is **paused**, with the same Stop it / It's fine - resume card. Signed apps, programs with a window, Windows and Invisibly itself are never touched. Pro feature.
-
-## System Tray
-
-**In plain words:** the small icon near your clock tells you the state at a glance.
-
-| Color | Status |
-|---|---|
-| 🟢 Green | System maintained |
-| 🟡 Yellow | Drift detected |
-| 🔴 Red | Critical issues; a security alert (executable tamper check failed); or (highest priority) possible ransomware activity detected in real time |
-| 🔵 Blue | Ghost Mode active |
-| ⚪ Gray | Daemon offline, or running without admin rights (limited protection) |
-
-## Performance
-
-**In plain words:** it's light — you shouldn't notice it running.
-
-| Metric | Value |
-|---|---|
-| RAM | ~30 MB |
-| CPU (idle) | <1% |
-| Disk | <20 MB |
-| Network | Localhost only |
-
-## Quick Start (MSIX)
-
-1. **Download and install** — open the **Microsoft Store**, search for **Invisibly** and click Install. The Store handles installation, updates and (for Pro) the subscription.
-2. **Launch** — open Invisibly from the Start menu. On first run it creates a Windows Scheduled Task so it can run with full privileges at every login, without a permission prompt each time; until that first elevated run, it operates in monitor-only mode (detects and alerts, doesn't auto-repair).
-3. This starts the daemon and tray automatically at every login from then on — no manual launch needed.
-4. **Optional — set Home WiFi**: supported via the daemon's local API (`POST /home`); not yet exposed as a dashboard button.
-
-## Dashboard
-
-**In plain words:** the control panel. You never have to open it — it's there if you want to look.
-
-Right-click the tray icon, or open:
-
-```
-http://127.0.0.1:12790/dashboard
-```
-
-**Controls:**
-
-- Enable/Disable Ghost Mode
-- Run Auto-Repair
-- Reset Baseline (accept how your PC is right now as the new "normal")
-- Rollback Changes
-- Allow (accept one alert that is yours)
-- Pause Invisibly for 1 hour (it always switches itself back on)
-- Safe Browsing switch (Quad9 DNS)
-- Advanced > Protections: a switch for each optional protection
-- This week, and Needs your attention
-- Copy or save a plain-text report (the "This week" card, or the full report)
-- See which folders the ransomware watch is guarding
-- A quiet notice when a newer version of Invisibly is available
-- Verify Trust
-- Restart Daemon
-- Scan for Issues (read-only check of every signal; changes nothing)
-
-## Free and Pro
-
-| | Free | Pro (Microsoft Store subscription) |
-|---|:---:|:---:|
-| Detects changes to all 59 security signals | ✅ | ✅ |
-| Alerts, integrity score, trust level, dashboard | ✅ | ✅ |
-| Automatic repair of unsafe changes | ❌ | ✅ |
-| Ghost Mode (public Wi-Fi lock-down) | ❌ | ✅ |
-| Ransomware and hidden crypto-miner pause | ❌ | ✅ |
-| Runaway-program stop (fork bombs) | ❌ | ✅ |
-| Secret-thief stop (program sweeping the fake secret files) | ❌ | ✅ |
-| Known-bad site stop (24-hour name block) | ❌ | ✅ |
-| Safe Browsing (Quad9 DNS) and the signed list updates | ✅ | ✅ |
-
-## Requirements
-
-- Windows 10/11 (64-bit)
-- Administrator privileges for auto-repair
+</details>
 
 ## Keywords
 
@@ -524,4 +480,4 @@ MITRE ATT&CK® is a registered trademark of The MITRE Corporation. Invisibly map
 
 © 2026 DeltaIQx LLP
 
-> **Safety valve:** create an empty file `C:\ProgramData\Invisibly\guard_disabled.txt` and Invisibly will only alert — it will never pause a program — until the file is deleted. To free a program that is still paused (for example after uninstalling), end it in Task Manager or restart the PC.
+> **Safety valve:** create an empty file `C:\ProgramData\Invisibly\guard_disabled.txt` and Invisibly will only alert. It will never pause a program until the file is deleted. To free a program that is still paused (for example after uninstalling), end it in Task Manager or restart the PC.
