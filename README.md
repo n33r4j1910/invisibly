@@ -241,6 +241,7 @@ On café or airport Wi-Fi, other people on the same network can try to reach you
 Once a day Invisibly can fetch one signed file. It holds new bad programs and websites, and a short list of tuning rules. It never downloads or runs code, and it never sends anything about you.
 
 - **The signed list** (bad programs, websites, remote-access tools, out-of-date apps) is checked against a built-in public key. A file with a wrong signature, or one older than you already have, is ignored.
+- **Two download hosts.** The file is fetched from GitHub. Only if GitHub cannot be reached, Invisibly tries the same public file through the jsDelivr content network. The second host gets no extra trust: the file must pass the same signature, size and age checks, or it is ignored.
 - **The rules** are only names and numbers: extra programs and sites that must never be touched, extra well-known developer tools, and stricter limits for the runaway-program and secret-thief stops. A rule can only make Invisibly **more** careful. The built-in numbers are the lowest allowed, so a rule can never make a guard trigger more easily.
 - It learns your PC on your PC too. The saved baseline accepts what you accept, and the **Allow** button teaches it about one item you own. Nothing from your PC is ever sent back to improve it.
 
@@ -463,6 +464,58 @@ We ran Invisibly through independent security checkers to confirm it's safe. The
 *⚠️ = partial, vendor-dependent or needs extra setup. Competitor ratings are general: they vary by product and edition.*
 
 </details>
+
+## How to uninstall cleanly
+
+Uninstalling Invisibly from the Microsoft Store removes the app, but a few things it set up stay on your PC. They are small and harmless, but you may want them gone. Uninstall the app first, then open PowerShell as administrator and run the steps you want.
+
+What stays behind:
+
+- A scheduled task named `InvisiblyDaemon` (it starts the guard at sign-in and after sleep).
+- Windows Firewall rules Invisibly added. The rules that block known botnet servers (named `Invisibly block IP ...`) remove themselves after 24 hours. The others (`TS-Block-ICMP`, `TS-Block-Mal-Ports`, `TS-Block-Device-...`, `TS-Block-Brute-...`) stay until you remove them.
+- One hidden guard file named `!0_invisibly_guard_do_not_edit.docx` in each of Documents, Desktop, Pictures and Downloads.
+- The folder `C:\ProgramData\Invisibly` (your saved baseline, timeline and settings) and, if you made an incident report, `C:\Users\<you>\Invisibly`.
+- Possibly a DNS rule: `Invisibly DNS sinkhole` (the known-bad-site filter) or `Invisibly block <site>` rules. Invisibly cleans these itself when it starts or when the feature is switched off, so after an uninstall they can stay behind.
+
+Copy and paste these into an administrator PowerShell window.
+
+Remove the scheduled task:
+
+```powershell
+schtasks /delete /tn InvisiblyDaemon /f
+```
+
+Remove the firewall rules (exact names, or a prefix that only Invisibly uses):
+
+```powershell
+Remove-NetFirewallRule -DisplayName 'TS-Block-ICMP' -ErrorAction SilentlyContinue
+Remove-NetFirewallRule -DisplayName 'TS-Block-Mal-Ports' -ErrorAction SilentlyContinue
+Get-NetFirewallRule | Where-Object { $_.DisplayName -like 'TS-Block-Device-*' -or $_.DisplayName -like 'TS-Block-Brute-*' -or $_.DisplayName -like 'Invisibly block IP *' } | Remove-NetFirewallRule
+```
+
+Remove the DNS rules, if any:
+
+```powershell
+Get-DnsClientNrptRule | Where-Object { $_.DisplayName -eq 'Invisibly DNS sinkhole' -or $_.DisplayName -like 'Invisibly block *' } | ForEach-Object { Remove-DnsClientNrptRule -Name $_.Name -Force }
+Clear-DnsClientCache
+```
+
+Remove the hidden guard files (only that exact file name, only in those four folders of each user profile; folders that OneDrive moved are not covered, so check them by hand):
+
+```powershell
+foreach ($u in Get-ChildItem 'C:\Users' -Directory) { foreach ($f in 'Documents','Desktop','Pictures','Downloads') { Get-ChildItem -LiteralPath (Join-Path $u.FullName $f) -Force -Filter '!0_invisibly_guard_do_not_edit.docx' -ErrorAction SilentlyContinue | Remove-Item -Force } }
+```
+
+Remove the data folders:
+
+```powershell
+Remove-Item -LiteralPath 'C:\ProgramData\Invisibly' -Recurse -Force
+Remove-Item -LiteralPath "$env:USERPROFILE\Invisibly" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+If Windows says access is denied for `C:\ProgramData\Invisibly` (the folder is locked down on purpose), run `takeown /f C:\ProgramData\Invisibly /r /d y` and then the `Remove-Item` line again.
+
+An in-app "Stop and clean up" button is planned. It does not exist yet.
 
 ## Keywords
 

@@ -23,7 +23,7 @@ Offline by design: all of Invisibly's protection runs on your own computer. It d
 
 Invisibly goes online in three small ways. (1) An optional once-a-day download of security-list updates (newly found bad programs and websites). This is a one-way download: it fetches a signed list and sends nothing about you or your PC. You can turn it off in Advanced &gt; Protections and everything else keeps working. (2) Safe Browsing, described below. (3) A short repair safety check, described below. Updates and Pro subscription status are handled by the Microsoft Store.
 
-Three online features, and who sees what: (1) the once-a-day security-list download is fetched from GitHub, which can see your internet address, as with any download; (2) Safe Browsing, which is on by default only when your PC takes its DNS from your router or provider (a DNS you or your company set yourself is never overridden), sends the website names you look up to Quad9 (a public DNS service) instead of your usual provider, so Quad9 sees those names. You can switch it off any time in the dashboard; (3) the repair safety check: before and after a repair that can change how your network behaves (DNS, hosts, proxy, firewall), Invisibly briefly connects to three public DNS services (Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9) and looks up Microsoft's connection-test name, only to confirm the internet still works and to put the old setting back if it does not. No data is sent in these connections, but those services can see a connection from your internet address, as with any connection. Invisibly sends nothing else to anyone. App updates and Pro subscription status are handled by the Microsoft Store, whose own policy applies.
+Three online features, and who sees what: (1) the once-a-day security-list download is fetched from GitHub, or from the jsDelivr content network (serving the same public file) only if GitHub cannot be reached; whichever one serves it can see your internet address, as with any download; (2) Safe Browsing, which is on by default only when your PC takes its DNS from your router or provider (a DNS you or your company set yourself is never overridden), sends the website names you look up to Quad9 (a public DNS service) instead of your usual provider, so Quad9 sees those names. You can switch it off any time in the dashboard; (3) the repair safety check: before and after a repair that can change how your network behaves (DNS, hosts, proxy, firewall), Invisibly briefly connects to three public DNS services (Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9) and looks up Microsoft's connection-test name, only to confirm the internet still works and to put the old setting back if it does not. No data is sent in these connections, but those services can see a connection from your internet address, as with any connection. Invisibly sends nothing else to anyone. App updates and Pro subscription status are handled by the Microsoft Store, whose own policy applies.
 
 To spot risky browser extensions and hijacked browser settings, Invisibly reads your browser's settings and extension list files (Chrome, Edge, Brave) on your device. It does not read your history, passwords, cookies or page content, and nothing leaves your PC.
 
@@ -35,16 +35,23 @@ All operations run locally on the user's device. The Software processes the foll
 
 | Data Category | Purpose of Processing | Retention Period |
 |---------------|----------------------|------------------|
-| System Configuration Data (security settings such as firewall, DNS, startup items, scheduled tasks, certificates, connected devices and Wi-Fi network status) | Baseline security monitoring and auto-repair. Read and compared on your device only, never sent anywhere | Until user deletes the software or withdraws consent |
+| System Configuration Data (security settings such as firewall, DNS, startup items, scheduled tasks, certificates, connected devices and Wi-Fi network status) | Baseline security monitoring and auto-repair. Read and compared on your device only, never sent anywhere | Until you delete the folder in section 4.1 after uninstalling the software |
 | System Logs | Incident detection and reporting | Kept on your device only; the security timeline keeps your most recent 1,000 events and other logs are rotated by size |
 | Folder Activity (names of recently changed files and the first few bytes of a few of them, in Documents, Desktop, Pictures and Downloads; running program names) | Spot ransomware and hidden crypto-miners, and pause the program responsible. Judged on your device, never stored beyond the security timeline entry and never sent anywhere. Invisibly also keeps one hidden guard file in each of those folders (safe to delete if you uninstall) | Not retained |
+| Fake secret files (a few harmless fake keys, password lists and wallet files kept in C:\ProgramData\Invisibly\canary\decoys) and the Windows file-auditing setting used to see which program opens them | Notice a thief or ransomware touching files no honest program opens. Invisibly turns on the Windows "File System" audit setting for this and only reads the matching Windows log entries on your device. Switching the feature off removes the fake files. The audit setting is left as it is, because other tools may use it | Fake files stay until the feature is switched off or you delete the folder in section 4.1 |
+| Names and places of key and password files (file names and folder paths only; the first few bytes of a file may be checked in memory and are not kept), and the folders of browsers, chat apps, crypto wallets and key stores that Invisibly watches | Remind you about unprotected keys or password lists and notice a program that should not be in those folders. The contents of your files are never stored or sent | Not retained |
+| Loaded driver files, WMI start-up subscriptions and the Windows Run-box history (commands run with Win+R) | Spot known-bad drivers, hidden start-up code and the fake-CAPTCHA "ClickFix" trick. Read on your device only. Run-box commands are not stored; only a short fingerprint of a suspicious one is kept in the saved baseline | Until you delete the folder in section 4.1 |
+| Windows event logs (service installs, new accounts, firewall changes, cleared logs, Defender alerts, sign-ins) | Say who made a change ("who did it") and look back for signs that something bad already happened. Read only, on your device | Invisibly does not copy the logs; findings stay on your device |
+| Running program names and file paths, and Invisibly's own CPU, memory and disk use | Pause hidden miners and ransomware, and keep Invisibly itself healthy. Judged on your device only | Not retained beyond the security timeline entry |
+| Incident report (a local web page built from the security timeline; it may contain program names, account names and file paths) | Let you or an IT helper read what happened. Created only on your PC and never sent anywhere. Saved in C:\Users\your name\Invisibly\reports; old reports are trimmed automatically | Until you delete that folder |
+| Consent record (a small file, consent_accepted.txt) and, only if you used Pro before it became a subscription, a local notice file (pro_notice.txt) holding the date your 14 day grace period began | Remember that you accepted, and count the grace days. Neither is sent anywhere | Until you delete the folder in section 4.1 |
 
 3.3 Consent
 
 The user's consent is obtained on first launch, before any monitoring starts. The consent is:
 - Free, specific, informed, unconditional, and unambiguous
 - Provided through active opt-in (not pre-ticked)
-- Withdrawable at any time through the software's dashboard
+- Withdrawable at any time by uninstalling the Software or by pausing it (see 3.4)
 
 3.4 Withdrawal of Consent
 
@@ -69,11 +76,13 @@ All data is stored locally on the user's device at:
 
 - System Configuration Data: Retained until user uninstalls
 - System Logs: Kept on your device only; the security timeline keeps the most recent 1,000 events, other logs are rotated by size
-- Consent Records: Retained as per DPDP Act requirements
+- Consent Record: a small local file (consent_accepted.txt) kept in the folder above until you delete it. It is not sent anywhere
 
 4.4 Data Deletion
 
 Invisibly keeps its data in C:\ProgramData\Invisibly. Windows does not remove that folder when an app is uninstalled, so to erase everything Invisibly stored, delete that folder after uninstalling.
+
+How to uninstall cleanly: uninstalling the Store app does not remove a few things Invisibly set up. These are the scheduled task named InvisiblyDaemon, any Windows Firewall rules Invisibly added (names starting TS-Block- or Invisibly block IP; the botnet address rules remove themselves after 24 hours, the others stay until removed), the hidden file !0_invisibly_guard_do_not_edit.docx in your Documents, Desktop, Pictures and Downloads folders, the folder C:\ProgramData\Invisibly, and the reports folder C:\Users\your name\Invisibly. The project README on GitHub lists the exact copy and paste commands for an administrator PowerShell window. An in-app "Stop and clean up" button is planned and is not available yet.
 
 5. Data Principal Rights
 
@@ -100,7 +109,7 @@ Users may nominate a person to exercise their rights on their behalf after death
 
 6.1 Third-Party Sharing
 
-Invisibly does not share any personal data with third parties. The two optional connections described in section 3.1 reach GitHub (security-list download) and, while Safe Browsing is on (the default on most home PCs; you can switch it off), Quad9. Like any internet service they can see your internet address, and Quad9 sees the website names you look up. Invisibly sends them nothing else.
+Invisibly does not share any personal data with third parties. The two optional connections described in section 3.1 reach GitHub (security-list download; jsDelivr only if GitHub cannot be reached) and, while Safe Browsing is on (the default on most home PCs; you can switch it off), Quad9. Like any internet service they (and jsDelivr, if it is used) can see your internet address, and Quad9 sees the website names you look up. Invisibly sends them nothing else.
 
 6.2 Cross-Border Data Transfer
 
@@ -156,4 +165,4 @@ Third-party notice
 MITRE ATT&CK® is a registered trademark of The MITRE Corporation. Invisibly maps some alerts to ATT&CK technique IDs for reference only. This is our own mapping; it is not endorsed or certified by MITRE.
 © 2015-2026 The MITRE Corporation. The ATT&CK data is reproduced and distributed with the permission of The MITRE Corporation, under the ATT&CK Terms of Use (https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).
 
-© 2026 DeltaIQx LLP. All rights reserved.
+© 2026 DeltaIQx LLP. All rights reserved.
