@@ -106,9 +106,9 @@ To be precise about scope: it's not an antivirus, an EDR (enterprise endpoint de
 | Independently audited / certified | ✅ | ✅ | ✅ | ❌ not yet |
 | Typical memory use | 200–500 MB | <50 MB | 500 MB–2 GB | ~30 MB |
 
-*This is the short version. For the full technical breakdown of all 58 monitored signals, see the detailed table below.*
+*This is the short version. For the full technical breakdown of all 59 monitored signals, see the detailed table below.*
 
-## Full Technical Comparison (58 Signals)
+## Full Technical Comparison (59 Signals)
 
 *A "signal" is one thing Invisibly keeps an eye on. ✅ = does it as a normal part of the product, ❌ = doesn't, ⚠️ = partly, only some products, or only with extra setup. "EDR" means products such as Microsoft Defender for Endpoint or CrowdStrike. A real EDR sees far more than Invisibly (every process, file and network event); this table only compares the things Invisibly watches, and the first block shows where the others are stronger.*
 
@@ -218,7 +218,7 @@ Invisibly has been tested through multiple independent security platforms to ver
 
 **In plain words:** Invisibly keeps an eye on everything an attacker is likely to touch first, grouped below by topic. Each group says what it covers and why it matters.
 
-Invisibly watches the security settings that attackers target — 58 signals in total. Some bullets cover more than one check.
+Invisibly watches the security settings that attackers target — 59 signals in total. Some bullets cover more than one check.
 
 **Network (20 signals)**
 
@@ -239,7 +239,7 @@ Invisibly watches the security settings that attackers target — 58 signals in 
 - Website names looked up: crypto-coin mining servers (on by default); free dynamic-DNS addresses, machine-generated looking names, and risky names such as .zip/.mov, throw-away names or one-letter-off copies of famous sites (off by default)
 - Data smuggling through DNS: many long, random-looking lookups under one website (on by default, can be switched off; remembers the last 15 minutes of lookups so a quick burst is not missed)
 
-**Security Controls (15 signals)**
+**Security Controls (16 signals)**
 
 *Windows' own protections. Why it matters: these are the first things malware tries to switch off.*
 
@@ -253,6 +253,7 @@ Invisibly watches the security settings that attackers target — 58 signals in 
 - Trusted root certificate authorities (a new one can enable silent HTTPS interception)
 - Far out-of-date risky apps (browser, Zoom, PDF reader... - a gentle reminder to update)
 - Security settings switched off later (Defender Tamper Protection, the Windows sign-in secrets shield, old SMBv1 file sharing, Office macro safety, Windows Script Host, Windows' list of known-dangerous drivers, the Windows sign-in (NTLM) strength, the web-folder (WebDAV) client that sign-in leak attacks use - put back automatically where that is safe)
+- Known-dangerous drivers (driver files on a published list of ones attackers use to switch off security tools — alert only, nothing is removed)
 
 **Persistence (6 signals)**
 
@@ -492,7 +493,7 @@ http://127.0.0.1:12790/dashboard
 
 | | Free | Pro (Microsoft Store subscription) |
 |---|:---:|:---:|
-| Detects changes to all 58 security signals | ✅ | ✅ |
+| Detects changes to all 59 security signals | ✅ | ✅ |
 | Alerts, integrity score, trust level, dashboard | ✅ | ✅ |
 | Automatic repair of unsafe changes | ❌ | ✅ |
 | Ghost Mode (public Wi-Fi lock-down) | ❌ | ✅ |
