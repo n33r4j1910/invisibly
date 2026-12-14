@@ -21,6 +21,14 @@ Invisibly makes sure your PC's locks stay locked.
 
 Invisibly isn't something you use. It is a problem that stays solved.
 
+## Vision: a live map of your protections
+
+Vision is free for everyone. It is a live 3D map in the dashboard of every protection Invisibly checks (59 checks), grouped into 6 rings. Each dot is one check: green means protecting, amber needs a look, and red is a problem.
+
+The map also shows your Integrity and Trust scores, the Windows defences it watches (Firewall, Antivirus and Anti-malware), and how little CPU and memory Invisibly itself uses. Click a dot to see what happened and step-by-step what to do.
+
+Vision works fully offline, and everything stays on your PC.
+
 ## Light on your PC
 
 You shouldn't notice it running.
@@ -312,14 +320,14 @@ The small icon near your clock tells you the state at a glance.
 ## Quick start (Microsoft Store)
 
 1. **Download and install.** Open the **Microsoft Store**, search for **Invisibly** and click Install. The Store handles installation, updates and (for Pro) the subscription.
-2. **Launch.** Open Invisibly from the Start menu. On first run it creates a Windows Scheduled Task so it can run with full privileges at every login, without a permission prompt each time. Until that first elevated run, it works in monitor-only mode (it detects and alerts, but doesn't auto-repair).
-3. From then on it starts by itself at every login. No manual launch needed.
-4. **Optional, set Home WiFi:** supported through the local API (`POST /home`). It isn't a dashboard button yet.
+2. **Launch.** Open Invisibly from the Start menu and accept the privacy terms. Until you approve full protection, the dashboard header says **Limited protection**: only about half of the checks can read your settings, and nothing is repaired.
+3. **Allow full protection.** Click the one button on the dashboard and approve the Windows prompt once. Invisibly then runs with full privileges at every login with no further prompts. When the first full check finishes (this can take several minutes on a slow PC), a short summary shows what was found on your PC, why it matters and what to do. Close it with **Got it**; it only appears once.
+4. From then on it starts by itself at every login. No manual launch needed.
+5. **Optional, set Home WiFi:** supported through the local API (`POST /home`). It isn't a dashboard button yet.
 
 ## Requirements
 
 - **Windows 10 or 11** (64-bit)
-- **Microsoft Visual C++ Redistributable 2015-2022**, the version that matches your PC (x64 or Arm64). Most PCs already have it. If Invisibly won't start on a fresh Windows install, install it from Microsoft (free)
 - **Administrator rights** for automatic repair
 
 ## Dashboard
@@ -467,7 +475,7 @@ We ran Invisibly through independent security checkers to confirm it's safe. The
 
 ## How to uninstall cleanly
 
-Uninstalling Invisibly from the Microsoft Store removes the app, but a few things it set up stay on your PC. They are small and harmless, but you may want them gone. Uninstall the app first, then open PowerShell as administrator and run the steps you want.
+Uninstalling Invisibly from the Microsoft Store removes the app, but a few things it set up stay on your PC. They are small and harmless, but you may want them gone. Uninstall the app first, then open PowerShell as administrator and run the steps you want. The tray icon can stay in the corner until you sign out or restart; it does nothing once the app is gone.
 
 What stays behind:
 
