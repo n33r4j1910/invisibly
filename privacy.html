@@ -1,7 +1,7 @@
 Privacy Policy for Invisibly
 
 Effective Date: August 11, 2026
-Last Updated: December 9, 2026
+Last Updated: December 19, 2026
 
 1. Introduction
 
@@ -42,6 +42,8 @@ All operations run locally on the user's device. The Software processes the foll
 | Names and places of key and password files (file names and folder paths only; the first few bytes of a file may be checked in memory and are not kept), and the folders of browsers, chat apps, crypto wallets and key stores that Invisibly watches | Remind you about unprotected keys or password lists and notice a program that should not be in those folders. The contents of your files are never stored or sent | Not retained |
 | Loaded driver files, WMI start-up subscriptions and the Windows Run-box history (commands run with Win+R) | Spot known-bad drivers, hidden start-up code and the fake-CAPTCHA "ClickFix" trick. Read on your device only. Run-box commands are not stored; only a short fingerprint of a suspicious one is kept in the saved baseline | Until you delete the folder in section 4.1 |
 | Windows event logs (service installs, new accounts, firewall changes, cleared logs, Defender alerts, sign-ins) | Say who made a change ("who did it") and look back for signs that something bad already happened. Read only, on your device | Invisibly does not copy the logs; findings stay on your device |
+| The command line and parent program of a newly started PowerShell, cmd, mshta, curl or similar program, and the folder of a script file opened from Explorer | Stop the fake "I am not a robot" (ClickFix) trick and download-script attacks at the moment they start. Read in memory on your device only | Not stored. Only a plain-English timeline line is kept, never the command |
+| Listening port numbers of local AI servers, the server names and commands in AI-tool config files, and the Windows Firewall dropped-packet log (source address and port only, read-only, never changed) | Spot an AI server open to your network, a risky AI tool server, and someone probing your PC's ports on public Wi-Fi. Read on your device only, never file contents or chats | Not stored beyond the security timeline entry |
 | Running program names and file paths, and Invisibly's own CPU, memory and disk use | Pause hidden miners and ransomware, and keep Invisibly itself healthy. Judged on your device only | Not retained beyond the security timeline entry |
 | Incident report (a local web page built from the security timeline; it may contain program names, account names and file paths) | Let you or an IT helper read what happened. Created only on your PC and never sent anywhere. Saved in C:\Users\your name\Invisibly\reports; old reports are trimmed automatically | Until you delete that folder |
 | Consent record (a small file, consent_accepted.txt) and, only if you used Pro before it became a subscription, a local notice file (pro_notice.txt) holding the date your 14 day grace period began | Remember that you accepted, and count the grace days. Neither is sent anywhere | Until you delete the folder in section 4.1 |
@@ -69,7 +71,7 @@ All data is stored locally on the user's device at:
 4.2 Security Safeguards
 
 - HMAC-SHA256 signatures for tamper detection
-- The saved baseline and the security timeline are encrypted (AES-256-GCM); the key is protected by Windows (DPAPI)
+- The saved baseline, the security timeline and Invisibly's own lists of accounts, tasks, services, extensions and allowed items are encrypted (AES-256-GCM); the key is protected by Windows (DPAPI)
 - Windows ACL hardening on data folders
 
 4.3 Data Retention

@@ -111,11 +111,11 @@ No security tool can promise to catch everything. Invisibly makes your PC harder
 - **It can not stop brand-new malware, and it can not stop a program running as you from reading your own files.** The optional theft guard places fake secret files and tells you if a program touches them. It also reminds you when real keys or passwords are lying around unprotected. It warns. It does not lock your files.
 - **Website-name checks read Windows' recent lookups.** Very short-lived names, and made-up names that don't exist, can be missed. A browser using its own secure DNS (switched on inside the browser) doesn't put its lookups in Windows' list, so Invisibly can't see those sites.
 - **It runs as a normal Windows program, not a deep system driver.** It can watch Windows' list of known-dangerous drivers, put that setting back if it is switched off, and warn about a driver loaded from a user folder. It can't stop a driver from loading, and it can't defend against malware that already has the deepest level of control.
-- **The fake "I am not a robot" check looks at history, after the fact.** It sees a pasted command in the Windows Run box once the command has run, and only warns. It doesn't read what you type anywhere else.
+- **The fake "I am not a robot" check is narrow.** On Free it sees a pasted command in the Windows Run box after it has run, and only warns. On Pro, *ClickFix Stop* also stops a download-and-run command at the moment Windows Explorer (or an Office app, PDF reader or browser) starts it. It misses a command that finishes in a fraction of a second, and it never reads what you type.
 - **Its own saved data is protected, not unbreakable.** The key is tied to your Windows account, and only Invisibly's administrator-level program can read its file. That stops other accounts and ordinary programs running as you. Malware you allow to run as administrator can still reach it.
 - **Not yet independently audited.** Treat it as an extra pair of eyes, not a guarantee.
 
-*For the curious:* saved baselines and timeline entries use one AES-256-GCM layer plus an HMAC-SHA256 signature chain, keyed by a random master key wrapped with Windows DPAPI (user scope). There is no password-based layer.
+*For the curious:* saved baselines, timeline entries and Invisibly's own lists of accounts, tasks, services and allowed items use one AES-256-GCM layer plus an HMAC-SHA256 signature chain, keyed by a random master key wrapped with Windows DPAPI (user scope). There is no password-based layer.
 
 ## How Invisibly compares
 
@@ -222,6 +222,20 @@ Invisibly keeps an eye on everything an attacker is likely to touch first, group
 
 > **Note on BitLocker:** BitLocker Drive Encryption isn't available on every Windows setup. It needs a BitLocker-capable edition (Pro/Enterprise/Education) or Windows Home Device encryption, and a TPM. Where Windows cannot report the status at all, that check has nothing to report and stays quiet rather than alerting on a status it can't determine. Where Windows reports that protection is off (for example a drive that is encrypted but has no key protector), Invisibly shows a quiet warning instead of saying "enabled". Every other signal is unaffected.
 
+## Newer checks (hardening and break-in tripwires)
+
+These watch for the quiet changes attackers make after they get in. Each reads settings and names only, never file contents. Free detects and alerts. Pro puts the setting back where a safe fix exists, and tells you in the timeline.
+
+- **First-run fix (Pro).** If five settings that ship safe in Windows were already switched off when Invisibly first looked (WDigest password caching, Mark of the Web, the Windows recovery environment, Defender cloud protection, the driver blocklist), Invisibly puts them back right away instead of learning them as normal, and writes it in the timeline. Settings that are legitimately weak on some PCs are not touched.
+- **Weakened settings.** Mark of the Web switched off, Remote Registry, WinRM, SSH server or Remote Assistance switched on, Defender cloud protection, PUA protection or Network Protection turned off, Windows recovery turned off. Pro puts each back to the Windows default.
+- **Break-in tripwires.** An Event Log being cleared (alert only, a cleared log cannot be restored), shadow copies (restore points) disappearing (alert only), a new inbound-allow firewall rule for a program in a user folder or a script host (Pro switches the rule off, never deletes it), a service pointing its DLL at a user folder, a user-level override of a machine-wide COM class (Pro removes it), and a change to the protected system-DLL list (alert only).
+- **Local AI tools.** An AI server (Ollama, LM Studio, Gradio, ComfyUI) left open to your whole network is blocked from outside on Pro, and a risky tool server added to an AI tool's config file is flagged. Day-one exposure is learned, not alerted.
+- **Look-alike websites.** A site name that mixes alphabets (for example Latin and Cyrillic letters) or spells a famous brand with look-alike letters is reported. Alert only.
+- **Port scans.** On public Wi-Fi, one address trying many of your PC's ports in a short time raises one calm alert (read from the Windows Firewall dropped-packet log, only if you have that logging on; Invisibly never turns it on). Alert only.
+- **Advice tips.** Short, quiet tips when Memory Integrity, the firewall's inbound default, the TPM security chip, Kernel DMA Protection or a BitLocker PIN are not as strong as they could be, and when you use an administrator account every day. Advice only. Nothing is changed.
+
+*Honest limits:* a setting that was already weak on day one is learned, not repaired, except the five first-run settings above. These checks do not see an attack that changes no setting and leaves nothing behind.
+
 ## Score, timeline and baseline
 
 - **Integrity Score:** one number from 0 to 100 that says how healthy your PC's protection is right now. 100 means everything is as it should be. It is based on how things are now, not on past events. For example: Firewall healthy, Defender healthy, DNS warning (-12 points), System Health 88/100.
@@ -251,6 +265,7 @@ Once a day Invisibly can fetch one signed file. It holds new bad programs and we
 - **The signed list** (bad programs, websites, remote-access tools, out-of-date apps) is checked against a built-in public key. A file with a wrong signature, or one older than you already have, is ignored.
 - **Two download hosts.** The file is fetched from GitHub. Only if GitHub cannot be reached, Invisibly tries the same public file through the jsDelivr content network. The second host gets no extra trust: the file must pass the same signature, size and age checks, or it is ignored.
 - **The rules** are only names and numbers: extra programs and sites that must never be touched, extra well-known developer tools, and stricter limits for the runaway-program and secret-thief stops. A rule can only make Invisibly **more** careful. The built-in numbers are the lowest allowed, so a rule can never make a guard trigger more easily.
+- **New weak-setting checks and Store notes** can arrive in the same signed file as plain data rules: a registry setting to watch, which values are bad, and (on Pro) the safe value to put back. A rule can only make Invisibly **more** careful, and a bad rule is skipped. The file can also tell Invisibly that a newer version is waiting in the Microsoft Store, so it can show a note. It never installs anything. New *kinds* of checks still arrive through a normal Store update.
 - It learns your PC on your PC too. The saved baseline accepts what you accept, and the **Allow** button teaches it about one item you own. Nothing from your PC is ever sent back to improve it.
 
 ## Everyday helpers
@@ -304,6 +319,14 @@ In Pro, Invisibly first freezes the whole chain so it can't start more copies, c
 ### Hidden Crypto-Miner Pause
 
 Crypto-miners secretly use your PC's power (and electricity) to make money for someone else, leaving it slow and hot. Every 15 seconds Invisibly checks CPU use. A program is **paused** when it is unsigned, runs from a user-writable folder (Temp, Downloads, AppData, ProgramData), has no visible window, and keeps the processor heavily busy (35% or more of the whole processor) for 10 minutes straight. It gets the same Stop it / It's fine, resume card. Signed apps, programs with a window, Windows and Invisibly itself are never touched. Pro feature.
+
+### ClickFix Stop (Pro)
+
+The fake "I am not a robot" trick makes you paste a command into the Windows Run box. Invisibly looks at a command at the moment it starts. If Windows Explorer, an Office app, a PDF reader, a browser or a script host has just launched PowerShell, cmd, mshta, curl or similar with a command that downloads and runs something, hides itself or looks scrambled, Invisibly freezes and ends that one program before it fetches anything. Commands you type in a terminal, installers, services, scheduled tasks and management tools are never touched. Nothing is stored except one plain-English timeline line (never the command). Free writes the timeline line only. A command you paste on purpose can be stopped too, and the timeline line says what happened.
+
+### Download-Script Stop (Pro)
+
+A script file (.js, .vbs, .hta and similar) that you open from Downloads or a temp folder is a common way in. Invisibly ends it when you double-click it and Windows Script Host or mshta starts it from one of those folders. The same script in your Documents folder is left alone. Free records a timeline note.
 
 ## System tray
 
