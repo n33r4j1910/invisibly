@@ -55,7 +55,7 @@ Invisibly fits that gap. You are protected the same way on a plane, at home or o
 
 **What uses the internet.** Only three small things, and the protection works without any of them:
 
-- **A once-a-day list download (optional).** Invisibly can fetch a signed list of newly found bad programs and websites. It sends nothing back, not even who you are. Switch it off in Advanced > Protections.
+- **A once-a-day list download (optional).** Invisibly can fetch a signed list of newly found bad programs and websites. It sends nothing back, not even who you are. Switch it off in the Protections tab.
 - **Safe Browsing (optional).** Your website lookups go to Quad9, a free, privacy-minded service that refuses to give out the addresses of known bad websites. Quad9 sees the website names you look up, and your internet address, like any DNS service does. It is on by default only where it can't override anyone, and is left off when you or your company set your own DNS. Switch it off any time in the dashboard.
 - **A repair safety check.** Before and after a repair that can change how your network behaves, Invisibly checks your internet still works. It makes a brief connection (no data is sent) to three public DNS services (Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9) and looks up Microsoft's connection-test name. Those services can see a connection from your internet address, like with any connection. If the internet worked before and stopped after, the old setting is put back.
 
@@ -280,7 +280,7 @@ Once a day Invisibly can fetch one signed file. It holds new bad programs and we
 
 ## Guards that act on their own
 
-Each of these guards can be switched off in Advanced > Protections. In Pro they stop the program. On Free they record it and tell you. See the safety valve at the bottom to make every guard alert-only.
+Each of these guards can be switched off in the Protections tab. In Pro they stop the program. On Free they record it and tell you. See the safety valve at the bottom to make every guard alert-only.
 
 ### Real-Time Ransomware Watch
 
@@ -364,7 +364,7 @@ The control panel. You never have to open it. It's there if you want to look. Ri
 - Allow (accept one alert that is yours)
 - Pause Invisibly for 1 hour (it always switches itself back on)
 - Safe Browsing switch (Quad9 DNS)
-- Advanced > Protections: a switch for each optional protection
+- Protections tab: a switch for each optional protection
 - This week, and Needs your attention
 - Copy or save a plain-text report (the "This week" card, or the full report)
 - See which folders the ransomware watch is guarding
