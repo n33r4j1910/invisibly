@@ -53,9 +53,10 @@ We live online, and attacks are more frequent and more automated every year. A l
 
 Invisibly fits that gap. You are protected the same way on a plane, at home or on weak Wi-Fi, and even if someone blocks your connection on purpose.
 
-**What uses the internet.** Only three small things, and the protection works without any of them:
+**What uses the internet.** Only four small things, and the protection works without any of them:
 
 - **A once-a-day list download (optional).** Invisibly can fetch a signed list of newly found bad programs and websites. It sends nothing back, not even who you are. Switch it off in the Protections tab.
+- **App updates (Pro, optional).** If a common risky app (a browser, Zoom, a PDF reader, an archiver or a media player) is far out of date and not open, Invisibly updates it through the Windows package tool (winget), at most once a day per app. Invisibly sends nothing about you; the Windows package source and the app maker's download server see your internet address and which app is being updated, like any download. Switch it off in the Protections tab.
 - **Safe Browsing (optional).** Your website lookups go to Quad9, a free, privacy-minded service that refuses to give out the addresses of known bad websites. Quad9 sees the website names you look up, and your internet address, like any DNS service does. It is on by default only where it can't override anyone, and is left off when you or your company set your own DNS. Switch it off any time in the dashboard.
 - **A repair safety check.** Before and after a repair that can change how your network behaves, Invisibly checks your internet still works. It makes a brief connection (no data is sent) to three public DNS services (Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9) and looks up Microsoft's connection-test name. Those services can see a connection from your internet address, like with any connection. If the internet worked before and stopped after, the old setting is put back.
 
@@ -97,7 +98,7 @@ Automatic repair is a Pro feature. On Free, Invisibly detects and alerts as befo
 
 **Does Invisibly replace my antivirus?** No. Your antivirus checks who comes in. Invisibly makes sure nobody taped the locks open. Use them together. To be exact, Invisibly is not an antivirus, an EDR (enterprise endpoint detection and response), a SIEM (a company-wide log system), a vulnerability scanner or a network IDS (intrusion detection system). It doesn't scan files or hunt on your network. It is the smoke alarm for your computer's security settings, not a fire extinguisher for viruses.
 
-**Does it use the internet?** Three small things: a daily list of known bad websites, Safe Browsing, and a quick safety check around repairs. The protection itself works offline.
+**Does it use the internet?** Four small things: a daily list of known bad websites, Safe Browsing, a quick safety check around repairs, and, on Pro, updates for a few risky apps through the Windows package tool. The protection itself works offline.
 
 **What if my PC is already infected?** Invisibly treats the way your PC looks on day one as normal. If something was already wrong then, it may not call it out. Run a full antivirus scan and clean the PC first, then install Invisibly.
 
@@ -119,7 +120,7 @@ No security tool can promise to catch everything. Invisibly makes your PC harder
 
 ## How Invisibly compares
 
-**The biggest difference: Invisibly works fully offline.** Its checks and repairs need no internet, no account and no cloud. Antivirus and EDR products rely on cloud lookups and online management consoles to do their best work. (Invisibly's only internet use is three small things: a once-a-day signed-list download and Safe Browsing, both switchable, and a short repair safety check.)
+**The biggest difference: Invisibly works fully offline.** Its checks and repairs work with no internet, no account and no cloud (only the optional list download, Safe Browsing and app updates use the internet). Antivirus and EDR products rely on cloud lookups and online management consoles to do their best work. (Invisibly's only internet use is three small things: a once-a-day signed-list download and Safe Browsing, both switchable, and a short repair safety check.)
 
 | Capability                                       | Antivirus                                      | Windows Firewall    | Enterprise EDR   | **Invisibly**                                            |
 |--------------------------------------------------|:----------------------------------------------:|:-------------------:|:----------------:|:--------------------------------------------------------:|
