@@ -22,16 +22,16 @@ I built Invisibly, an offline and privacy-first, continuous endpoint integrity m
 ## What makes Invisibly different
 - **It works with no internet, no account and no cloud.** Most security tools need a connection to do their best work.
 - **It looks at your settings, not your files.** Antivirus asks "is this file bad?" Invisibly asks "did something change a setting that keeps me safe?"
-- **It puts things back.** On Pro it repairs the change, tells you in one sentence, and keeps an Undo.
+- **It puts things back.** On Invisibly+ it repairs the change, tells you in one sentence, and keeps an Undo.
 - **Its own records can't be quietly edited.** The baseline and timeline are sealed with AES-256-GCM and signed, so any edit shows.
 - **It stays out of the way.** About 30 MB of memory, and nothing sent about you.
 
 ## Why it's built the way it is
 Offline and privacy first. Privacy matters most today, and one of the first things attackers do is cut your protection off from the internet. Protection that needs the network and cloud to decide what's safe is weakest exactly when you need it most. It is built on:
 1. **Zero telemetry.** No account, no sign-in, no cloud. No name, email, files or browsing history captured. Not a byte.
-2. **Autonomous and auto-repairing.** It doesn't bother you or any other app. It learns what your PC looks like when healthy, then checks it every 30 seconds. It auto-repairs 38\* of the 59 signals (Pro).
+2. **Autonomous and auto-repairing.** It doesn't bother you or any other app. It learns what your PC looks like when healthy, then checks it every 30 seconds. It auto-repairs 38\* of the 59 signals (Invisibly+).
 3. **Under 50 MB** of system resources.
-4. **Ghost Mode (Pro).** An automatic lock-down for public Wi-Fi. It hides your PC from strangers on the same network by blocking incoming connections, and switches off when you're back on a trusted network. It only blocks incoming traffic, so it can't break your internet.
+4. **Ghost Mode (Invisibly+).** An automatic lock-down for public Wi-Fi. It hides your PC from strangers on the same network by blocking incoming connections, and switches off when you're back on a trusted network. It only blocks incoming traffic, so it can't break your internet.
 5. **Sealed data.** The baseline and timeline are sealed with AES-256-GCM.
 
 \*17 fully automatic and 21 partly automatic (it fixes what is safe to fix and tells you the rest). The other 21 alert you and show the steps.
@@ -40,7 +40,7 @@ Offline and privacy first. Privacy matters most today, and one of the first thin
 Network hijacking, ransomware, ClickFix, infostealers, accounts and hardware, security tool tampering, persistence, drivers, account changes, rogue devices.
 
 ## What it does, in plain words
-Invisibly saves how your settings should look and checks them about every 30 seconds. Start-up spots are re-read within seconds of a change. When something changes that you didn't change, it puts it back (Pro). If a decision really needs a person, it tells you in one clear sentence.
+Invisibly saves how your settings should look and checks them about every 30 seconds. Start-up spots are re-read within seconds of a change. When something changes that you didn't change, it puts it back (Invisibly+). If a decision really needs a person, it tells you in one clear sentence.
 
 Example: malware doesn't need to install anything you'd notice. It quietly disables your firewall and adds itself to startup so it survives a reboot. Windows won't warn you about either, and your antivirus has nothing to scan. Invisibly spots both changes (usually within a minute or two, start-up changes within seconds) and restores them.
 
@@ -56,7 +56,7 @@ Windows already has a firewall, Defender and other protections. Invisibly doesn'
 ## Behaviour-based detection
 Settings are the main job. These guards also watch what programs do, for a few specific attacks. They run on your PC and work offline.
 
-| Guard | What it catches | Free | Pro |
+| Guard | What it catches | Invisibly | Invisibly+ |
 |---|---|---|---|
 | Real-time ransomware watch | A hidden guard file touched in Documents, Desktop, Pictures or Downloads, or 20+ file changes in 10 seconds, by an unsigned program | Alert | Pauses the program (Stop it, or It's fine, resume) |
 | Secret-thief stop | A program opening 3 or more of the 5 fake secret files | Alert on a touch | Freezes and ends it (only from user-writable folders) |
@@ -82,7 +82,7 @@ The biggest difference: Invisibly works fully offline.
 | Scans files for known viruses | ✅ | ❌ | ✅ | ❌ by design |
 | Stops unknown malware as it runs | ✅ | ❌ | ✅ | ❌ only ransomware, miners, fork bombs, data thieves |
 | Watches your security settings for tampering | ⚠️ its own settings and Windows' main switches | ❌ | ✅ with setup | ✅ |
-| Fixes settings back automatically | ⚠️ re-enables itself | ❌ | ✅ with setup | ✅ Pro; Free alerts only |
+| Fixes settings back automatically | ⚠️ re-enables itself | ❌ | ✅ with setup | ✅ Invisibly+; Invisibly alerts only |
 | Works out of the box, no IT admin needed | ✅ | ✅ | ❌ | ✅ |
 | Central management for many PCs | ⚠️ business editions | ⚠️ via Group Policy | ✅ | ❌ |
 | Independently audited / certified | ✅ | ✅ | ✅ | ❌ not yet |
@@ -95,7 +95,7 @@ Invisibly sends nothing about you. There is nothing to sign up for and nothing t
 - **A daily list download (optional).** One signed file with new bad programs and websites and a short list of tuning rules. It never downloads or runs code, and sends nothing back. A file with a wrong signature, or an older one, is ignored. Switch it off in Advanced > Protections.
 - **Safe Browsing (Quad9 DNS).** Quad9 refuses to give out the address of websites known to spread malware or steal logins, so a bad site simply doesn't load. On by default only where it cannot override anyone. Quad9 sees the website names you look up and your internet address, as any DNS does. It stays off when you or your company set your own DNS. Switch it off any time in the dashboard.
 - **A repair safety check.** Before and after a repair that can change network behaviour, it makes a brief connection (no data sent) to Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9 and looks up Microsoft's connection-test name. If the internet worked before and stopped after, the old setting is put back.
-- **App updates (Pro, optional).** Updates for a few risky apps through the Windows package tool.
+- **App updates (Invisibly+, optional).** Updates for a few risky apps through the Windows package tool.
 
 **Never captured:** name, email, phone, location, passwords, browsing history, documents or file contents. No device IDs, ad IDs, crash reports, usage statistics, analytics or tracking code.
 **Stays on your device:** every check is read, judged and stored in `C:\ProgramData\Invisibly`. After uninstalling, delete that folder to remove your saved data. A few other small things stay behind; see "How to uninstall cleanly" below.
@@ -125,7 +125,7 @@ You shouldn't notice it running.
 
 **Social Engineering (4 signals):** tricks like the ClickFix scam.
 
-Also: a secret-theft guard, a signed threat feed (the signature is checked before the list is used), and Vision, a free 3D map of every check. Green means protecting, amber means look at it, red means a problem.
+Also: a secret-theft guard, a signed threat feed (the signature is checked before the list is used), and Vision, a 3D map of every check. Green means protecting, amber means look at it, red means a problem.
 
 ## System tray
 The small icon near your clock tells you the state at a glance.
@@ -153,16 +153,16 @@ You never have to open it. It's there if you want to look. Right-click the tray 
 Repairs that can change the network save the old setting first and test the connection. A repair that keeps failing waits longer each time (2, 4, 8 minutes, up to 6 hours) so it never hammers your PC.
 
 ## Quick start (Microsoft Store)
-1. **Install.** Open the Microsoft Store, search for **Invisibly** and click Install. The Store handles updates and, for Pro, the subscription.
+1. **Install.** Open the Microsoft Store, search for **Invisibly** and click Install. The Store handles updates and, for Invisibly+, the subscription.
 2. **Launch.** Open it from the Start menu and accept the privacy terms. Until you approve full protection, the dashboard says **Limited protection**: about half the checks can read your settings, and nothing is repaired.
 3. **Allow full protection.** Click the one button on the dashboard and approve the Windows prompt once. From then on it starts by itself at every login.
 
 **Requirements:** Windows 10 or 11 (64-bit). Administrator rights are needed for automatic repair.
 
-## Free and Pro
-Detection is free. Pro adds repair, with Undo.
+## Invisibly and Invisibly+
+Detection is included. Invisibly+ adds repair, with Undo.
 
-| Feature | Free | Pro (Microsoft Store subscription) |
+| Feature | Invisibly | Invisibly+ (Microsoft Store subscription) |
 |---|:---:|:---:|
 | Detects changes to all 59 security signals | ✅ | ✅ |
 | Alerts, integrity score, trust level, dashboard | ✅ | ✅ |
@@ -175,9 +175,9 @@ Detection is free. Pro adds repair, with Undo.
 | Known-bad site stop (24-hour name block) | ❌ | ✅ |
 
 ## When something goes wrong
-- **Detection (free):** a change is flagged against the baseline.
+- **Detection:** a change is flagged against the baseline.
 - **Alerts:** few. Critical signals get one, in five parts: what happened, why it matters, what to do, whether it was fixed, and how to undo it.
-- **Auto-repair (Pro):** switches the protection back on, for example Defender exclusions, event logging, BitLocker and tampered startup tasks.
+- **Auto-repair (Invisibly+):** switches the protection back on, for example Defender exclusions, event logging, BitLocker and tampered startup tasks.
 - **Safety:** if a fix breaks your internet, Invisibly undoes its own fix. It also checks VPN state before changing network settings.
 - Not every signal has an automatic fix. Some only alert you and show the steps.
 
@@ -227,7 +227,7 @@ Invisibly has not been independently audited or certified yet.
 | **Configuration Integrity** | | | | |
 | Endpoint Integrity Monitoring (saved baseline) | ❌ | ❌ | ⚠️ | ✅ |
 | Integrity Score | ❌ | ❌ | ⚠️ | ✅ |
-| Automatic Security Repair | ⚠️ | ❌ | ⚠️ | ✅ *(Pro)* |
+| Automatic Security Repair | ⚠️ | ❌ | ⚠️ | ✅ *(Invisibly+)* |
 | Configuration Drift Detection | ⚠️ | ❌ | ⚠️ | ✅ |
 | Tamper-evident Event Timeline | ⚠️ | ⚠️ | ✅ | ✅ |
 | **Network Protection** | | | | |
@@ -241,7 +241,7 @@ Invisibly has not been independently audited or certified yet.
 | DHCP Configuration Monitoring | ❌ | ❌ | ⚠️ | ✅ |
 | VPN State Monitoring | ❌ | ❌ | ⚠️ | ✅ |
 | Wi-Fi Safety (open or weak network, fake copy of a trusted network, changed router) | ⚠️ | ⚠️ | ⚠️ | ✅ |
-| Known-Bad Site / DNS / Proxy Match (signed threat list) + Known-Bad Site Stop (Pro) | ✅ | ❌ | ✅ | ✅ |
+| Known-Bad Site / DNS / Proxy Match (signed threat list) + Known-Bad Site Stop (Invisibly+) | ✅ | ❌ | ✅ | ✅ |
 | Safe Browsing (filtering DNS, on by default where it cannot override you) | ✅ | ❌ | ⚠️ | ✅ |
 | Crypto-Mining Server Lookup Alert | ⚠️ | ❌ | ✅ | ✅ |
 | Data Smuggling Through DNS (tunnelling) Detection | ❌ | ❌ | ✅ | ✅ |
@@ -368,6 +368,8 @@ MITRE ATT&CK® is a registered trademark of The MITRE Corporation. Invisibly map
 ## License
 
 *Proprietary — All Rights Reserved*
+
+Terms of use: https://n33r4j1910.github.io/invisibly/terms.html
 
 © 2026 DeltaIQx LLP
 
