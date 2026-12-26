@@ -2,7 +2,7 @@
 
 Your computer can be compromised without a single virus.
 
-**[Get it on the Microsoft Store](https://apps.microsoft.com/detail/9NGJP1S28KSC)**
+**[Get it on the Microsoft Store](https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=github_readme)**
 
 ## The problem nobody is watching or solving
 This year there have been a series of cyber-attacks across the globe that hit major institutions and, indirectly, all of us. There was no virus warning, no ransom note, no file anyone could point at and say "that's what did it." Just a quiet change to one setting, and everything they'd built was gone.
