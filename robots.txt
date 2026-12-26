@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://n33r4j1910.github.io/invisibly/sitemap.xml
