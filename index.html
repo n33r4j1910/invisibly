@@ -1,7 +1,396 @@
-<html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invisibly - the quiet guard for your Windows settings</title>
+<meta name="description" content="Invisibly watches the Windows settings antivirus ignores, works with no internet and no account, and puts back anything that changes without your say-so.">
+<meta name="theme-color" content="#04060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invisibly - the quiet guard for your Windows settings">
+<meta property="og:description" content="Works with no internet. No account. Notices when something changes your PC's security and puts it back.">
+<meta property="og:image" content="https://n33r4j1910.github.io/invisibly/assets/vision-hero.jpg">
+<meta property="og:url" content="https://n33r4j1910.github.io/invisibly/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{
+  --bg:#04060c;--bg2:#080d18;--card:#0b1222;--line:#17233f;--line2:#243558;
+  --text:#eef3fc;--mute:#9aa8c4;--green:#4ade80;--blue:#60a5fa;--amber:#fbbf24;--red:#ff5d6c;--violet:#a78bfa;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:99}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+summary,.btn,nav a,.rail button{cursor:pointer}
+
+/* ---------- the one fixed 3D scene ---------- */
+#c3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:0;transition:opacity .9s}
+#labels3d{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s .2s;overflow:hidden}
+.gl #c3d,.gl #labels3d{opacity:1}
+.scene-off #c3d,.scene-off #labels3d{opacity:0;pointer-events:none}
+.nogl #c3d,.nogl #labels3d{display:none}
+.lb{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font:600 12.5px/1 var(--mono);letter-spacing:.02em;color:#e8f0ff;background:#070d1bd9;border:1px solid #2a3b63;border-radius:8px;padding:7px 11px;will-change:transform;transition:opacity .5s,border-color .4s,color .4s}
+.lb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 9px var(--green);transition:background .4s,box-shadow .4s}
+.lb.red{border-color:#8a2634;color:#ffc9cf}.lb.red i{background:var(--red);box-shadow:0 0 10px var(--red)}
+.lb.blue i{background:var(--blue);box-shadow:0 0 9px var(--blue)}
+.lb.violet{border-color:#4b3a8c}.lb.violet i{background:var(--violet);box-shadow:0 0 9px var(--violet)}
+.lb.grey{color:#b7c1d6}.lb.grey i{background:#6b7a99;box-shadow:none}
+
+/* glass type: translucent gradient fill, a thin highlight edge and a soft glow */
+h1 em{filter:none;white-space:nowrap}
+.lead,.sub{color:rgba(214,228,250,.84);text-shadow:0 1px 14px rgba(96,165,250,.22)}
+nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+h1,h2{background:linear-gradient(180deg,rgba(244,251,255,.96) 0%,rgba(169,220,255,.8) 55%,rgba(108,184,245,.62) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px rgba(190,230,255,.38);filter:drop-shadow(0 8px 26px rgba(56,189,248,.28))}
+h3{background:linear-gradient(180deg,rgba(244,251,255,.98),rgba(176,222,255,.88));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.3px rgba(190,230,255,.4);filter:drop-shadow(0 6px 16px rgba(56,189,248,.22))}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,h3{color:var(--text);background:none;filter:none}}
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(#04060cf0,#04060c00)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1240px}
+.brand{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px;display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brand img{height:44px;width:auto;display:block}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);animation:pulse 2.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}70%{box-shadow:0 0 0 12px #4ade8000}100%{box-shadow:0 0 0 0 #4ade8000}}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;align-items:center}
+nav li a{color:var(--mute);text-decoration:none;font-size:16.5px;letter-spacing:.01em}
+nav li a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#04210f;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 34px #4ade8033}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px #4ade8055}
+.btn.sm{padding:10px 20px;font-size:15.5px;box-shadow:none}
+nav li a.btn{color:#04210f}
+.btn.ghost{background:#ffffff08;color:var(--text);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--blue)}
+
+/* ---------- rail (chapter dots) ---------- */
+.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:15;display:grid;gap:14px;opacity:0;transition:opacity .4s}
+.gl:not(.scene-off) .rail{opacity:1}
+.rail button{width:12px;height:12px;border-radius:50%;border:1.5px solid #5b6b8c;background:transparent;padding:0;position:relative}
+.rail button[aria-current="true"]{background:var(--green);border-color:var(--green);box-shadow:0 0 12px var(--green)}
+.rail button span{position:absolute;left:22px;top:50%;transform:translateY(-50%);font:600 11px var(--mono);color:var(--mute);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail button:hover span,.rail button:focus-visible span{opacity:1}
+
+/* ---------- hero ---------- */
+#scene-zone{position:relative;z-index:2}
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.hero .wrap{width:100%;max-width:1240px}
+.hero .copy{max-width:600px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--green)}
+h1{font-size:clamp(40px,6.2vw,78px);line-height:1.02;letter-spacing:-.035em;margin:0 0 24px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(95deg,var(--green),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:22.5px;max-width:520px;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
+.trust li:before{content:"\2713";color:var(--green);font-weight:800;margin-right:8px}
+.scroll{margin-top:46px;display:inline-flex;align-items:center;gap:12px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.scroll b{display:block;width:1px;height:38px;background:linear-gradient(var(--green),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fb{display:none}
+.nogl .fb{display:block;margin-top:34px;border-radius:16px;border:1px solid var(--line2)}
+.nogl .fb img{width:100%;height:auto;display:block;border-radius:16px}
+.cap{font:12px var(--mono);color:#6f7f9f;margin:34px 0 0}
+
+/* ---------- story ---------- */
+.chap{min-height:100vh;display:flex;align-items:center;padding:60px 0}
+.chap .wrap{width:100%;max-width:1240px}
+.panel{max-width:460px;background:#060b16c7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:22px;padding:30px 30px 28px;box-shadow:0 30px 80px #0009}
+.num{font:600 12px var(--mono);letter-spacing:.16em;color:var(--mute);margin:0 0 16px}
+.num b{color:var(--green)}
+.panel h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+.panel p{color:#b9c6de;margin:0 0 16px;font-size:17.5px}
+.panel p:last-child{margin-bottom:0}
+.evt{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;margin-top:20px;font-size:15px;line-height:1.45;border:1px solid}
+.evt b{display:block;font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.evt.bad{background:#ff5d6c14;border-color:#8a2634;color:#ffd2d7}.evt.bad b{color:var(--red)}
+.evt.good{background:#4ade8012;border-color:#1f6b45;color:#cdf6dc}.evt.good b{color:var(--green)}
+.evt.info{background:#60a5fa10;border-color:#2a4a82;color:#d3e4ff}.evt.info b{color:var(--blue)}
+.evt.priv{background:#a78bfa12;border-color:#4b3a8c;color:#e4dcff}.evt.priv b{color:var(--violet)}
+.evt svg{flex:none;margin-top:2px}
+
+/* ---------- everything after the story sits on solid ground ---------- */
+.ground{position:relative;z-index:3;background:var(--bg)}
+section.s{padding:96px 0}
+h2.big{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px}
+.sub{color:var(--mute);margin:0 0 40px;max-width:700px;font-size:22.5px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}.center .eyebrow{justify-content:center}.center .eyebrow:before{display:none}
+
+.gap{background:linear-gradient(180deg,var(--bg),var(--bg2));border-bottom:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs div{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--card)}
+.vs .iv{border-color:#1f6b45;background:linear-gradient(160deg,#0e2a20,var(--card) 60%)}
+.vs small{font:700 11px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.vs .iv small{color:var(--green)}
+.vs h3{font-size:24px;margin:8px 0 6px;letter-spacing:-.01em}
+.vs p{margin:0;color:var(--mute);font-size:17px}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:16px}
+.tile{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:border-color .25s,transform .25s}
+.tile:hover{border-color:var(--line2);transform:translateY(-3px)}
+.tile h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.tile p{margin:0;color:var(--mute);font-size:16.5px;max-width:360px}
+.t-a{grid-column:span 2;grid-row:span 2}.t-b{grid-column:span 2}.t-c{grid-column:span 1}.t-d{grid-column:span 1}.t-e{grid-column:span 2}.t-f{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;margin:0;padding:0}
+.center .chips{margin-bottom:32px}
+.chips li{font:600 12.5px var(--mono);letter-spacing:.02em;color:#c7d3ea;border:1px solid var(--line2);background:#0a1020;border-radius:99px;padding:7px 14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid4 .tile{padding:22px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.sw{display:grid;gap:11px;margin-top:22px;max-width:360px}
+.sw div{display:flex;justify-content:space-between;align-items:center;font:13px var(--mono);color:#c7d3ea;background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.sw i{width:38px;height:22px;border-radius:99px;background:var(--green);position:relative;box-shadow:0 0 14px #4ade8044}
+.sw i:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#04210f}
+.sw i.off{background:#2a3858;box-shadow:none}.sw i.off:after{right:auto;left:3px;background:#7f8fb2}
+.bars{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:22px}
+.bars u{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--blue),#1d3a6b);opacity:.8;animation:bar 2.6s ease-in-out infinite}
+.bars u:nth-child(odd){animation-delay:.4s}.bars u:nth-child(3n){animation-delay:.9s}
+@keyframes bar{0%,100%{height:30%}50%{height:var(--h,80%)}}
+.wifi{margin-top:18px;font:13px var(--mono);color:var(--mute);display:flex;gap:10px;align-items:center}
+.wifi span{padding:5px 10px;border:1px solid var(--line2);border-radius:99px}.wifi .on{color:var(--green);border-color:#1f6b45}
+
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px}
+.tier.pro{border-color:#2f6b4c;background:linear-gradient(160deg,#0f2a21,var(--card) 55%)}
+.tier h3{margin:0;font-size:26px}.tier .for{color:var(--mute);margin:4px 0 20px}
+.tier ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.tier li{padding-left:28px;position:relative;font-size:17px}
+.tier li:before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+.tier li.no{color:#6b7a99}.tier li.no:before{content:"\2013";color:#6b7a99}
+
+details{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;padding:0 22px}
+summary{padding:19px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--green);font-size:22px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{margin:0 0 19px;color:var(--mute);font-size:17.5px}
+.layer{text-align:center;max-width:760px;margin:0 auto;padding:10px 0}
+.layer .eyebrow{justify-content:center}
+.layer .eyebrow:before{display:none}
+.layer .sub{margin:0 auto 18px}
+.fn{font:13.5px var(--mono);color:#7f8fb2;margin:0}
+.honest{border-left:3px solid var(--amber);background:#fbbf2410;border-radius:0 16px 16px 0;padding:24px 28px;color:#d6dff0;font-size:17px}
+.honest h3{margin:0 0 6px;color:var(--amber);font-size:18px}
+.final{text-align:center;border:1px solid var(--line2);border-radius:28px;padding:72px 24px;background:radial-gradient(closest-side,#4ade8020,transparent 72%),var(--card)}
+footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--mute);font-size:15px;text-align:center}
+footer a{margin:0 10px;color:var(--mute)}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.t-a,.t-b,.t-e,.t-f{grid-column:span 2}.t-a{grid-row:span 1}.rail{display:none}}
+@media(max-width:860px){
+  .at-hero #c3d{opacity:.3}.at-hero #labels3d{opacity:0}
+  nav ul li.l{display:none}
+  .hero{align-items:flex-start;padding-top:96px}
+  .chap{align-items:flex-end;padding:40px 0 7vh}
+  .panel{max-width:none}
+  .vs,.tiers{grid-template-columns:1fr}
+  section.s{padding:68px 0}
+  .lead{font-size:17.5px}
+}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.dot,.scroll b,.bars u{animation:none}.bars u{height:60%}
+  .btn,.tile,#c3d,#labels3d,.lb{transition:none}.js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
 <body>
-<h1>Invisibly</h1>
-<p>Your computer can be compromised without a single virus. Invisibly is the quiet fix: it notices when something changes your Windows security settings and puts them back.</p>
-<p><a href="privacy.html">Privacy Policy</a></p>
+<script>document.documentElement.classList.add("js")</script>
+<a class="skip" href="#watches">Skip the tour</a>
+
+<canvas id="c3d" aria-hidden="true"></canvas>
+<div id="labels3d" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Invisibly home"><img src="assets/logo.png" alt="Invisibly" height="44"></a>
+    <ul>
+      <li class="l"><a href="#c1">The story</a></li>
+      <li class="l"><a href="#watches">What it watches</a></li>
+      <li class="l"><a href="#pricing">Invisibly+</a></li>
+      <li class="l"><a href="faq.html">FAQ</a></li>
+      <li><a class="btn sm" href="https://apps.microsoft.com/detail/9NGJP1S28KSC">Get Invisibly</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="rail" id="rail" aria-label="Story chapters">
+  <button data-go="0" aria-label="Start"><span>Start</span></button>
+  <button data-go="1" aria-label="All quiet"><span>All quiet</span></button>
+  <button data-go="2" aria-label="Something changes"><span>Something changes</span></button>
+  <button data-go="3" aria-label="It puts it back"><span>It puts it back</span></button>
+  <button data-go="4" aria-label="No internet"><span>No internet</span></button>
+  <button data-go="5" aria-label="Your data stays yours"><span>Your data stays yours</span></button>
+</div>
+
+<main id="top">
+<div id="scene-zone">
+  <header class="hero" data-ch="0">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Quiet security for Windows</p>
+        <h1>Your PC can be hacked without <em>a single virus.</em></h1>
+        <p class="lead">Invisibly watches the part antivirus doesn't: your Windows settings. When something changes them, it tells you in plain words, and it can put them back.</p>
+        <div class="cta">
+          <a class="btn" href="https://apps.microsoft.com/detail/9NGJP1S28KSC">Get it on the Microsoft Store</a>
+          <a class="btn ghost" href="#watches">Skip the tour</a>
+        </div>
+        <ul class="trust"><li>Works with no internet</li><li>No account</li><li>Reads settings, never your files</li></ul>
+        <a class="scroll" href="#c1"><b></b>Scroll to watch it work</a>
+        <div class="fb"><img src="assets/vision-hero.jpg" width="1722" height="1008" alt="Invisibly Vision: a 3D map of rings, each dot one protection. Green means protecting, amber needs a look, red is a problem."></div>
+        <p class="cap">The map is sample data, drawn on your screen.</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="story">
+    <article class="chap" id="c1" data-ch="1"><div class="wrap"><div class="panel rv">
+      <p class="num"><b>01</b> / 05</p>
+      <h2>All quiet.</h2>
+      <p>Invisibly learns what your PC looks like when it's healthy: 59 checks across 6 rings. Whatever is already there is accepted quietly, so there's no flood of alarms on day one.</p>
+      <p>Then it stays silent. You only hear from it when something changes.</p>
+    </div></div></article>
+
+    <article class="chap" data-ch="2"><div class="wrap"><div class="panel rv">
+      <p class="num"><b>02</b> / 05</p>
+      <h2>Something changes.</h2>
+      <p>A program quietly switches off Defender's real-time protection. There's no virus file to catch, just one setting flipped, which is the kind of move an attacker makes after they're in.</p>
+      <div class="evt bad"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff5d6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>Needs a look</b>Windows Defender's real-time protection was switched off.</div></div>
+    </div></div></article>
+
+    <article class="chap" data-ch="3"><div class="wrap"><div class="panel rv">
+      <p class="num"><b>03</b> / 05</p>
+      <h2>It puts it back.</h2>
+      <p>Invisibly switches the protection back on and tells you what it did. Every fix has an Undo, and if a fix ever breaks your internet, it reverses itself.</p>
+      <div class="evt good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>Fixed</b>Defender's real-time protection is back on. You can undo this.</div></div>
+    </div></div></article>
+
+    <article class="chap" data-ch="4"><div class="wrap"><div class="panel rv">
+      <p class="num"><b>04</b> / 05</p>
+      <h2>No internet? No problem.</h2>
+      <p>Your protection doesn't depend on a connection. No account, no cloud. If your Wi-Fi drops, or you never connect at all, it keeps watching.</p>
+      <p>A few small extras use the internet when it's there, like the daily list of bad websites and optional updates. Nothing depends on them.</p>
+      <div class="evt info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><path d="M3 3l18 18"/></svg><div><b>Offline</b>Still watching all 59 checks.</div></div>
+    </div></div></article>
+
+    <article class="chap" data-ch="5"><div class="wrap"><div class="panel rv">
+      <p class="num"><b>05</b> / 05</p>
+      <h2>Your data stays yours.</h2>
+      <p>Invisibly reads settings and names only. Never your files, keystrokes, clipboard or browsing. What it saves about your PC is sealed with AES-256-GCM and stays on your PC.</p>
+      <div class="evt priv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><div><b>Sealed on this PC</b>Settings and names only, encrypted at rest.</div></div>
+    </div></div></article>
+  </div>
+</div>
+
+<div class="ground">
+<section class="s gap">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">The gap</p><h2 class="big">Antivirus checks files.<br>Attackers change settings.</h2>
+    <p class="sub">Once someone is in, the first moves are quiet ones. No virus file needed, so nothing for a file scanner to catch.</p></div>
+    <div class="vs">
+      <div class="rv"><small>ANTIVIRUS</small><h3>Looks at files</h3><p>Is this program known to be bad?</p></div>
+      <div class="iv rv"><small>INVISIBLY</small><h3>Looks at your settings</h3><p>Did something just switch off Defender, add a hidden start-up task, or change my internet settings?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Real examples</p><h2 class="big">A quiet takeover.</h2>
+    <p class="sub">Windows shows at most a small icon for these. Invisibly flags each one.</p></div>
+    <div class="grid4">
+      <div class="tile rv"><h3>Remote Desktop turned on</h3><p>A classic sign someone already has a foothold. It lets a stranger control your PC from far away.</p></div>
+      <div class="tile rv"><h3>A rogue root certificate</h3><p>Lets an attacker read traffic you think is secure, and the padlock still shows.</p></div>
+      <div class="tile rv"><h3>DNS or hosts file redirected</h3><p>You type your bank's real address and land on a copy.</p></div>
+      <div class="tile rv"><h3>Something added to startup</h3><p>A task or service is how a bad program keeps coming back after a reboot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="watches">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">What it watches</p><h2 class="big">What attackers change quietly.</h2>
+    <p class="sub">59 checks, each one reading settings and names only.</p>
+    <ul class="chips" aria-label="Checks by group"><li>Network 20</li><li>Security controls 16</li><li>Persistence 6</li><li>Accounts 2</li><li>Hardware 4</li><li>Active attacks 7</li><li>Social engineering 4</li></ul></div>
+    <div class="bento">
+      <div class="tile t-a rv"><h3>Your security switches</h3><p>Defender, firewall and other Windows protections being turned off.</p>
+        <div class="sw"><div>Defender real-time <i></i></div><div>Firewall <i></i></div><div>SmartScreen <i></i></div><div>Remote Desktop <i class="off"></i></div></div></div>
+      <div class="tile t-b rv"><h3>Sneaky start-up items</h3><p>New programs and scheduled tasks that start themselves.</p></div>
+      <div class="tile t-c rv"><h3>Network tricks</h3><p>Changed proxy and hosts-file settings that send you to the wrong place.</p></div>
+      <div class="tile t-d rv"><h3>Itself</h3><p>Checks its own files haven't been tampered with.</p></div>
+      <div class="tile t-e rv"><h3>Ransomware behaviour</h3><p>Rapid mass file changes in watched folders, so it can pause the damage early.</p>
+        <div class="bars" aria-hidden="true"><u style="--h:90%"></u><u style="--h:55%"></u><u style="--h:100%"></u><u style="--h:70%"></u><u style="--h:85%"></u><u style="--h:45%"></u><u style="--h:95%"></u><u style="--h:60%"></u><u style="--h:80%"></u><u style="--h:50%"></u></div></div>
+      <div class="tile t-f rv"><h3>Public Wi-Fi</h3><p>Ghost Mode hides your PC from strangers on caf&eacute; and airport networks, then switches off when you're home.</p>
+        <div class="wifi"><span>Caf&eacute; Wi-Fi</span><span class="on">Ghost Mode on</span></div></div>
+    </div>
+    <p class="eyebrow" style="margin:44px 0 14px;justify-content:center">Threats covered</p>
+    <ul class="chips"><li>Network hijacking</li><li>Ransomware</li><li>ClickFix</li><li>Infostealers</li><li>Security tool tampering</li><li>Persistence</li><li>Drivers</li><li>Account changes</li><li>Rogue devices</li></ul>
+  </div>
+</section>
+
+<section class="s" id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Plans</p><h2 class="big">Detects changes.<br>Invisibly+ fixes.</h2>
+    <p class="sub">Detection is never held back. Invisibly+ adds the automatic fixes, each with an Undo.</p></div>
+    <div class="tiers">
+      <div class="tier rv"><h3>Invisibly</h3><p class="for">Watch and warn</p><ul>
+        <li>Watches your settings and warns you in plain words</li><li>Works with no internet</li><li>Vision, the live protection map</li><li>Ransomware watch that alerts you</li><li class="no">Automatic fixes</li><li class="no">Ghost Mode for public Wi-Fi</li></ul></div>
+      <div class="tier pro rv"><h3>Invisibly+</h3><p class="for">Everything in Invisibly, plus it fixes things for you</p><ul>
+        <li>Fixes unsafe changes automatically, with Undo (38 of the 59 checks have a repair)</li><li>Ghost Mode for public Wi-Fi</li><li>Ransomware and hidden crypto-miner pause</li><li>If a fix ever breaks your internet, it undoes its own fix</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq" style="padding-top:20px">
+  <div class="wrap" style="max-width:780px">
+    <div class="center"><p class="eyebrow">Questions</p><h2 class="big">Straight answers</h2><p class="sub" style="margin-bottom:30px">The short version. The full list is on its own page.</p></div>
+    <details class="rv"><summary>Does it replace my antivirus?</summary><p>No. It doesn't scan your files for known viruses, so keep Windows Defender on. They work well side by side. Invisibly guards your settings and watches for suspicious behaviour.</p></details>
+    <details class="rv"><summary>Does it use the internet?</summary><p>Your protection doesn't depend on it. A few small things use it when it's there: a daily signed list of known bad websites, an optional safe-browsing lookup, a quick safety check around repairs, and updates for a few risky apps. The full list is in the privacy page.</p></details>
+    <details class="rv"><summary>What can it see?</summary><p>Settings and names only. Never your files, keystrokes, clipboard text or browsing. What it saves about your PC is encrypted on your PC.</p></details>
+    <details class="rv"><summary>Will it slow my PC down?</summary><p>It's built to stay out of the way. On my own PC it uses about 0.4% of the processor and 16 MB of memory.</p></details>
+    <details class="rv"><summary>What does it need to run?</summary><p>Windows 10 or 11 (64-bit). You approve one Windows prompt once to switch on full protection. Until then it shows "Limited protection": about half the checks can read your settings and nothing is repaired. No account is needed.</p></details>
+    <details class="rv"><summary>What if a fix is wrong?</summary><p>Every automatic fix can be undone, and if a fix ever breaks your internet it reverses itself.</p></details>
+    <p class="center" style="margin-top:30px"><a class="btn ghost" href="faq.html">See all questions</a></p>
+  </div>
+</section>
+
+<section class="s" style="padding-top:20px">
+  <div class="wrap" style="max-width:780px">
+    <div class="layer rv"><p class="eyebrow">An extra layer</p><h2 class="big">Not a firewall or antivirus.</h2><p class="sub">Invisibly is an additional layer of protection that sits on top of Windows Defender and your antivirus, not in place of them. Defender guards your files. Invisibly guards the security settings that keep them switched on and working, and auto-repairs* when anything quietly changes them.</p><p class="fn">*Auto-repair covers 38 of the 59 signals.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="privacy.html">Privacy</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly">GitHub</a><a href="#top">Back to top</a><br><br>
+  &copy; 2026 DeltaIQx LLP</div>
+</footer>
+</div>
+</main>
+
+<script>
+(function(){
+  var chapters=[].slice.call(document.querySelectorAll("[data-ch]")), rail=document.getElementById("rail");
+  var btns=[].slice.call(rail.querySelectorAll("button")), current=-1;
+  function mark(n){ if(n===current) return; current=n; document.documentElement.classList.toggle("at-hero", n===0);
+    btns.forEach(function(b,i){ b.setAttribute("aria-current", i===n ? "true":"false"); });
+    window.dispatchEvent(new CustomEvent("chapter",{detail:n})); }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(+e.target.getAttribute("data-ch")); }); },{rootMargin:"-45% 0px -45% 0px"});
+    chapters.forEach(function(c){ io.observe(c); });
+  }
+  btns.forEach(function(b){ b.addEventListener("click",function(){ var n=+b.getAttribute("data-go"); var t=chapters.filter(function(c){return +c.getAttribute("data-ch")===n})[0]; if(t) t.scrollIntoView({behavior:"smooth",block:"center"}); }); });
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return; }
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io2.unobserve(x.target); } }); },{threshold:.12});
+  els.forEach(function(e){ io2.observe(e); });
+  mark(0);
+})();
+</script>
+<script type="module" src="assets/scene.js?v=3"></script>
 </body>
 </html>
