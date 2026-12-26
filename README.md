@@ -98,7 +98,7 @@ Invisibly sends nothing about you. There is nothing to sign up for and nothing t
 - **App updates (Pro, optional).** Updates for a few risky apps through the Windows package tool.
 
 **Never captured:** name, email, phone, location, passwords, browsing history, documents or file contents. No device IDs, ad IDs, crash reports, usage statistics, analytics or tracking code.
-**Stays on your device:** every check is read, judged and stored in `C:\ProgramData\Invisibly`. Delete that folder after uninstalling and nothing is left.
+**Stays on your device:** every check is read, judged and stored in `C:\ProgramData\Invisibly`. After uninstalling, delete that folder to remove your saved data. A few other small things stay behind; see "How to uninstall cleanly" below.
 
 ## Performance
 You shouldn't notice it running.
@@ -302,6 +302,58 @@ Invisibly has not been independently audited or certified yet.
 *⚠️ = partial, vendor-dependent or needs extra setup. Competitor ratings are general: they vary by product and edition.*
 
 </details>
+
+## How to uninstall cleanly
+
+Uninstalling Invisibly from the Microsoft Store removes the app, but a few things it set up stay on your PC. They are small and harmless, but you may want them gone. Uninstall the app first, then open PowerShell as administrator and run the steps you want. The tray icon can stay in the corner until you sign out or restart; it does nothing once the app is gone.
+
+What stays behind:
+
+- A scheduled task named `InvisiblyDaemon` (it starts the guard at sign-in and after sleep).
+- Windows Firewall rules Invisibly added. The rules that block known botnet servers (named `Invisibly block IP ...`) remove themselves after 24 hours. The others (`TS-Block-ICMP`, `TS-Block-Mal-Ports`, `TS-Block-Device-...`, `TS-Block-Brute-...`) stay until you remove them.
+- One hidden guard file named `!0_invisibly_guard_do_not_edit.docx` in each of Documents, Desktop, Pictures and Downloads.
+- The folder `C:\ProgramData\Invisibly` (your saved baseline, timeline and settings) and, if you made an incident report, `C:\Users\<you>\Invisibly`.
+- Possibly a DNS rule: `Invisibly DNS sinkhole` (the known-bad-site filter) or `Invisibly block <site>` rules. Invisibly cleans these itself when it starts or when the feature is switched off, so after an uninstall they can stay behind.
+
+Copy and paste these into an administrator PowerShell window.
+
+Remove the scheduled task:
+
+```powershell
+schtasks /delete /tn InvisiblyDaemon /f
+```
+
+Remove the firewall rules (exact names, or a prefix that only Invisibly uses):
+
+```powershell
+Remove-NetFirewallRule -DisplayName 'TS-Block-ICMP' -ErrorAction SilentlyContinue
+Remove-NetFirewallRule -DisplayName 'TS-Block-Mal-Ports' -ErrorAction SilentlyContinue
+Get-NetFirewallRule | Where-Object { $_.DisplayName -like 'TS-Block-Device-*' -or $_.DisplayName -like 'TS-Block-Brute-*' -or $_.DisplayName -like 'Invisibly block IP *' } | Remove-NetFirewallRule
+```
+
+Remove the DNS rules, if any:
+
+```powershell
+Get-DnsClientNrptRule | Where-Object { $_.DisplayName -eq 'Invisibly DNS sinkhole' -or $_.DisplayName -like 'Invisibly block *' } | ForEach-Object { Remove-DnsClientNrptRule -Name $_.Name -Force }
+Clear-DnsClientCache
+```
+
+Remove the hidden guard files (only that exact file name, only in those four folders of each user profile; folders that OneDrive moved are not covered, so check them by hand):
+
+```powershell
+foreach ($u in Get-ChildItem 'C:\Users' -Directory) { foreach ($f in 'Documents','Desktop','Pictures','Downloads') { Get-ChildItem -LiteralPath (Join-Path $u.FullName $f) -Force -Filter '!0_invisibly_guard_do_not_edit.docx' -ErrorAction SilentlyContinue | Remove-Item -Force } }
+```
+
+Remove the data folders:
+
+```powershell
+Remove-Item -LiteralPath 'C:\ProgramData\Invisibly' -Recurse -Force
+Remove-Item -LiteralPath "$env:USERPROFILE\Invisibly" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+If Windows says access is denied for `C:\ProgramData\Invisibly` (the folder is locked down on purpose), run `takeown /f C:\ProgramData\Invisibly /r /d y` and then the `Remove-Item` line again.
+
+An in-app "Stop and clean up" button is planned. It does not exist yet.
 
 ## Keywords
 
