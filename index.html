@@ -392,5 +392,9 @@ footer a{margin:0 10px;color:var(--mute)}
 })();
 </script>
 <script type="module" src="assets/scene.js?v=3"></script>
+<script>
+(function(){try{var m=/[?&]src=([a-z0-9_]{1,30})/i.exec(location.search),s=m?m[1].toLowerCase():sessionStorage.getItem("src");if(!s)return;sessionStorage.setItem("src",s);
+document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(function(a){a.href=a.href.replace(/cid=[a-z0-9_]+/i,"cid="+s)})}catch(e){}})();
+</script>
 </body>
 </html>
