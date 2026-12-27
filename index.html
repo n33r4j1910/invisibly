@@ -215,15 +215,15 @@ footer a{margin:0 10px;color:var(--mute)}
 :root{--mono:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 h1,h2,h3{background:none;-webkit-text-stroke:0;filter:none;color:var(--text);text-shadow:none}
 h1 em{background:linear-gradient(95deg,var(--green),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 h2,h2.big,.panel h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 h3,.vs h3,.tile h3,.tier h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .lead,.sub,.panel p,.panel.wide p,details p,.tile p,.vs p,.tier .for,.tier li,details ul{font-size:18px;line-height:1.6;color:#b9c6de;text-shadow:none}
 summary{font-size:18px;font-weight:700}
 .evt{font-size:16px}
-.eyebrow,.num,.num b,.evt b,.vs small{font:700 13px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.eyebrow,.num,.num b,.evt b,.vs small{font:700 15px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .eyebrow,.num b,.vs .iv small{color:var(--green)}
-.panel p.num{font:700 13px/1.3 var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 16px}
+.panel p.num{font:700 15px/1.3 var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 16px}
 .eyebrow:before{display:none}
 .lb{font:700 13px/1 var(--mono);letter-spacing:.02em}
 .lb .pill{margin-left:10px;padding:3px 9px;border-radius:99px;font:700 12px/1 var(--mono);letter-spacing:.12em;text-decoration:none;border:1px solid}
@@ -231,6 +231,8 @@ summary{font-size:18px;font-weight:700}
 .pill.off{color:#ff8b96;background:#ff5d6c22;border-color:#8a2634}
 .rail{left:auto;right:22px}.rail button span{left:auto;right:22px}
 .gap h2.big{margin-bottom:40px}
+.tile p.act{margin:8px 0 0;font-size:15px;line-height:1.45;color:#c7d3ea}
+.act b{display:block;color:var(--text);font-size:14px;letter-spacing:.04em}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:18px 0 0;padding:0}
 .legend li{display:flex;align-items:center;gap:8px;font-size:15px;color:#c7d3ea}
 .legend i{width:10px;height:10px;border-radius:50%;flex:none}
@@ -254,7 +256,7 @@ h1,h2{text-wrap:balance}
     <ul>
       <li class="l"><a href="#c1">The story</a></li>
       <li class="l"><a href="#watches">What it watches</a></li>
-      <li class="l"><a href="#pricing">Invisibly+</a></li>
+      <li class="l"><a href="plans.html">Invisibly+</a></li>
       <li class="l"><a href="faq.html">FAQ</a></li>
       <li><a class="btn sm" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_nav" rel="noopener noreferrer">Get Invisibly</a></li>
     </ul>
@@ -383,34 +385,33 @@ h1,h2{text-wrap:balance}
   </div>
 </section>
 
-<section class="s" id="pricing" style="padding-top:20px">
+<section class="s" id="behaviour" style="padding-top:20px">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">Plans</p><h2 class="big">Detects changes.<br>Invisibly+ fixes.</h2>
-    <p class="sub">Detection is never held back. Invisibly+ adds the automatic fixes, each with an Undo.</p></div>
-    <div class="tiers">
-      <div class="tier rv"><h3>Invisibly</h3><p class="for">Watch and warn</p><ul>
-        <li>Watches your settings and warns you in plain words</li><li>Works with no internet</li><li>Vision, the live protection map</li><li>Ransomware watch that alerts you</li><li class="no">Automatic fixes</li><li class="no">Ghost Mode for public Wi-Fi</li></ul></div>
-      <div class="tier pro rv"><h3>Invisibly+</h3><p class="for">Everything in Invisibly, plus it fixes things for you</p><ul>
-        <li>Fixes unsafe changes automatically, with Undo (38 of the 59 checks have a repair)</li><li>Ghost Mode for public Wi-Fi</li><li>Ransomware and hidden crypto-miner pause</li><li>If a fix ever breaks your internet, it undoes its own fix</li></ul></div>
+    <div class="center"><p class="eyebrow">Behaviour guards</p><h2 class="big">It also watches what programs do.</h2>
+    <p class="sub">Settings are the main job. For a few specific attacks, these guards also watch behaviour. They run on your PC and work offline.</p></div>
+    <div class="grid4">
+      <div class="tile rv"><h3>Ransomware watch</h3><p>A hidden guard file touched, or 20+ file changes in 10 seconds, by an unsigned program.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Pauses the program</p></div>
+      <div class="tile rv"><h3>Secret-thief stop</h3><p>A program opening 3 or more of 5 fake secret files.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Freezes and ends it</p></div>
+      <div class="tile rv"><h3>Runaway-program stop</h3><p>150+ copies of a program in 15 seconds, 4 levels deep (a fork bomb).</p><p class="act"><b>Invisibly+</b> Freezes the chain, then ends it</p></div>
+      <div class="tile rv"><h3>Crypto-miner pause</h3><p>An unsigned, windowless program in a user-writable folder keeping the processor busy for 10 minutes.</p><p class="act"><b>Invisibly+</b> Pauses it</p></div>
+      <div class="tile rv"><h3>ClickFix stop</h3><p>A pasted command from the Windows Run box that downloads and runs something.</p><p class="act"><b>Invisibly</b> Timeline note</p><p class="act"><b>Invisibly+</b> Stops it as it starts</p></div>
+      <div class="tile rv"><h3>Download-script stop</h3><p>A .js, .vbs or .hta file opened from Downloads or Temp.</p><p class="act"><b>Invisibly</b> Timeline note</p><p class="act"><b>Invisibly+</b> Ends it</p></div>
+      <div class="tile rv"><h3>Known-bad site stop</h3><p>A lookup of a site on the signed bad-sites list, checked every 2 seconds.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Blocks that name for 24 hours</p></div>
+      <div class="tile rv"><h3>Safe by design</h3><p>Signed programs and Windows itself are never paused. Everything paused can be resumed.</p></div>
     </div>
   </div>
 </section>
 
-<section class="s" id="faq" style="padding-top:20px">
-  <div class="wrap" style="max-width:780px">
-    <div class="center"><p class="eyebrow">Questions</p><h2 class="big">Questions and answers</h2><p class="sub" style="margin-bottom:30px">Short answers. The full list is on the FAQ page.</p></div>
-    <details class="rv"><summary>Does it replace my antivirus?</summary><p>No. Keep Defender on. It checks your files. Invisibly checks your settings.</p></details>
-    <details class="rv"><summary>Does it use the internet?</summary><p>Not to protect you. A few small extras use it when it's there, like a daily list of bad websites. Nothing about you is sent.</p></details>
-    <details class="rv"><summary>What can it see?</summary><p>Settings and names only. Never your files, keystrokes, clipboard or browsing.</p></details>
-    <details class="rv"><summary>Will it slow my PC down?</summary><p>No. It uses about 30 MB of memory and under 1% of the processor.</p></details>
-    <details class="rv"><summary>What does it need to run?</summary><p>Windows 10 or 11 (64-bit). Approve one Windows prompt to switch on full protection. No account.</p></details>
-    <details class="rv"><summary>What if a fix is wrong?</summary><p>Every fix has an Undo, and a fix that breaks your internet reverses itself.</p></details>
-    <p class="center" style="margin-top:30px"><a class="btn ghost" href="faq.html">See all questions</a></p>
+<section class="s" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv"><h2 class="big">Protect the settings antivirus ignores.</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Free to detect and warn. Invisibly+ adds automatic fixes with Undo. <a href="plans.html">See the plans</a></p>
+    <a class="btn" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_closing" rel="noopener noreferrer">Get it on the Microsoft Store</a></div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top</a><br><br>
+  <div class="wrap"><a href="plans.html">Plans</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top</a><br><br>
   &copy; 2026 DeltaIQx LLP</div>
 </footer>
 </div>
@@ -435,7 +436,7 @@ h1,h2{text-wrap:balance}
   mark(0);
 })();
 </script>
-<script type="module" src="assets/scene.js?v=7"></script>
+<script type="module" src="assets/scene.js?v=8"></script>
 <script>
 (function(){try{var m=/[?&]src=([a-z0-9_]{1,30})/i.exec(location.search),s=m?m[1].toLowerCase():sessionStorage.getItem("src");if(!s)return;sessionStorage.setItem("src",s);
 document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(function(a){a.href=a.href.replace(/cid=[a-z0-9_]+/i,"cid="+s)})}catch(e){}})();
