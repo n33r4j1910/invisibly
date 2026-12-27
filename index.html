@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-o7TW9eHaMQyvUQKbVK7X+OEhGh3m3s5ahcSPnF2ML1k=' 'sha256-ijydjXWbUn99jOpwAjvbfWcb0x0uKHD8DNXs6TD1deU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060c">
+<meta name="color-scheme" content="dark">
 <meta name="google-site-verification" content="PXDYP5ixkkZCEAtc5qbFmzn4WELbn5p2_aYUOv7bMOU" />
 <title>Invisibly: security settings guard for Windows</title>
 <meta name="description" content="Invisibly watches the Windows settings antivirus ignores, works with no internet and no account, and puts back anything that changes without your say-so.">
@@ -134,7 +138,7 @@ h2.big{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;m
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:16px}
 .tile{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:border-color .25s,transform .25s}
 .tile:hover{border-color:var(--line2);transform:translateY(-3px)}
-.tile h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.tile h3{margin:0 0 10px;font-size:20px;letter-spacing:-.01em}
 .tile p{margin:0;color:var(--mute);font-size:16.5px;max-width:360px}
 .t-a{grid-column:span 2;grid-row:span 2}.t-b{grid-column:span 2}.t-c{grid-column:span 1}.t-d{grid-column:span 1}.t-e{grid-column:span 2}.t-f{grid-column:span 2}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;margin:0;padding:0}
@@ -163,7 +167,7 @@ h2.big{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;m
 .tier ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
 .tier li{padding-left:28px;position:relative;font-size:17px}
 .tier li:before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.tier li.no{color:#6b7a99}.tier li.no:before{background:none;border:1.5px solid #6b7a99;box-sizing:border-box}
+.tier li.no{color:#7c8aa6}.tier li.no:before{background:none;border:1.5px solid #6b7a99;box-sizing:border-box}
 
 details{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;padding:0 22px}
 summary{padding:19px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:14px}
@@ -226,10 +230,14 @@ summary{font-size:18px;font-weight:700}
 .pill.on{color:var(--green);background:#4ade8022;border-color:#1f6b45}
 .pill.off{color:#ff8b96;background:#ff5d6c22;border-color:#8a2634}
 .rail{left:auto;right:22px}.rail button span{left:auto;right:22px}
+.gap h2.big{margin-bottom:40px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:18px 0 0;padding:0}
 .legend li{display:flex;align-items:center;gap:8px;font-size:15px;color:#c7d3ea}
 .legend i{width:10px;height:10px;border-radius:50%;flex:none}
 @media(max-width:860px){.lead,.sub,.panel p,.panel.wide p,details p,.tile p,.vs p,.tier .for,.tier li,details ul,summary{font-size:17px}}
+html{color-scheme:dark;scroll-padding-top:84px}
+h1,h2{text-wrap:balance}
+@media(max-width:860px){nav li a{display:inline-block;padding:8px 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Invisibly", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Invisibly watches the Windows settings antivirus ignores, works with no internet and no account, and puts back anything that changes without your say-so.", "url": "https://n33r4j1910.github.io/invisibly/", "downloadUrl": "https://apps.microsoft.com/detail/9NGJP1S28KSC", "image": "https://n33r4j1910.github.io/invisibly/assets/vision-hero.jpg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DeltaIQx LLP"}, "sameAs": ["https://github.com/n33r4j1910/invisibly"]}</script>
 </head>
@@ -248,7 +256,7 @@ summary{font-size:18px;font-weight:700}
       <li class="l"><a href="#watches">What it watches</a></li>
       <li class="l"><a href="#pricing">Invisibly+</a></li>
       <li class="l"><a href="faq.html">FAQ</a></li>
-      <li><a class="btn sm" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_nav">Get Invisibly</a></li>
+      <li><a class="btn sm" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_nav" rel="noopener noreferrer">Get Invisibly</a></li>
     </ul>
   </div>
 </nav>
@@ -284,7 +292,7 @@ summary{font-size:18px;font-weight:700}
         <h1>Your PC can be hacked without <em>a single virus.</em></h1>
         <p class="lead">Invisibly watches the part antivirus doesn't: your Windows settings. When something changes them, it tells you in plain words, and it can put them back.</p>
         <div class="cta">
-          <a class="btn" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_hero">Get it on the Microsoft Store</a>
+          <a class="btn" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_hero" rel="noopener noreferrer">Get it on the Microsoft Store</a>
         </div>
         <ul class="trust"><li>Works with no internet</li><li>No account</li><li>Reads settings, never your files</li></ul>
         <div class="fb"><img src="assets/vision-hero.jpg" width="1722" height="1008" alt="Invisibly Vision: a 3D map of rings, each dot one protection. Green means protecting, amber needs a look, red is a problem."></div>
@@ -366,7 +374,7 @@ summary{font-size:18px;font-weight:700}
         <div class="sw"><div>Defender real-time <i></i></div><div>Firewall <i></i></div><div>SmartScreen <i></i></div><div>Remote Desktop <i class="off"></i></div></div></div>
       <div class="tile t-b rv"><h3>New start-up items</h3><p>New programs and scheduled tasks that start themselves.</p></div>
       <div class="tile t-c rv"><h3>Network changes</h3><p>Changed proxy and hosts-file settings that send you to the wrong place.</p></div>
-      <div class="tile t-d rv"><h3>Itself</h3><p>Checks its own files haven't been tampered with.</p></div>
+      <div class="tile t-d rv"><h3>Its own files</h3><p>Checks its own files haven't been tampered with.</p></div>
       <div class="tile t-e rv"><h3>Ransomware behaviour</h3><p>Rapid mass file changes in watched folders, so it can pause the damage early.</p>
         <div class="bars" aria-hidden="true"><u style="--h:90%"></u><u style="--h:55%"></u><u style="--h:100%"></u><u style="--h:70%"></u><u style="--h:85%"></u><u style="--h:45%"></u><u style="--h:95%"></u><u style="--h:60%"></u><u style="--h:80%"></u><u style="--h:50%"></u></div></div>
       <div class="tile t-f rv"><h3>Public Wi-Fi</h3><p>Ghost Mode hides your PC from strangers on caf&eacute; and airport networks, then switches off when you're home.</p>
@@ -402,7 +410,7 @@ summary{font-size:18px;font-weight:700}
 </section>
 
 <footer>
-  <div class="wrap"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly">GitHub</a><a href="#top">Back to top</a><br><br>
+  <div class="wrap"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top</a><br><br>
   &copy; 2026 DeltaIQx LLP</div>
 </footer>
 </div>
