@@ -85,7 +85,7 @@ footer a{margin:0 10px;color:var(--mute)}
 @media(max-width:860px){.tiers{grid-template-columns:1fr}}
 .disc{max-width:860px;margin:0 auto 18px;color:var(--mute);font-size:14px;line-height:1.6;text-align:left}
 .disc b{color:var(--text)}
-.policy{max-width:908px;margin:0 auto;padding:124px 24px 0}
+.policy{max-width:860px;margin:0 auto;padding:30px 0 0}
 .policy h1{margin:0 0 18px}
 .policy h2{margin:44px 0 12px}
 .policy h3{margin:30px 0 8px}
@@ -145,7 +145,7 @@ h1,h2{text-wrap:balance}
 <main>
 <div class="wrap policy" id="start">
 <h1>Privacy Policy for Invisibly</h1>
-<p>Effective Date: August 11, 2026<br>Last Updated: December 27, 2026</p>
+<p>Effective Date: August 11, 2026<br>Last Updated: December 28, 2026</p>
 <h2>1. Introduction</h2>
 <p>Invisibly ("the Software", "we", "our", "us") is a desktop security application developed by DeltaIQx LLP. This Privacy Policy explains how Invisibly collects, processes, stores, and protects personal data in compliance with the Digital Personal Data Protection (DPDP) Act, 2023 and the DPDP Rules, 2025 (together, "DPDP Act").</p>
 <h2>2. Data Fiduciary and Contact Information</h2>
@@ -176,7 +176,7 @@ h1,h2{text-wrap:balance}
 <ul><li>System Configuration Data: Retained until user uninstalls</li><li>System Logs: Kept on your device only; the security timeline keeps the most recent 1,000 events, other logs are rotated by size</li><li>Consent Record: a small local file (consent_accepted.txt) kept in the folder above until you delete it. It is not sent anywhere</li></ul>
 <h3>4.4 Data Deletion</h3>
 <p>Invisibly keeps its data in C:\ProgramData\Invisibly. Windows does not remove that folder when an app is uninstalled, so to erase everything Invisibly stored, delete that folder after uninstalling.</p>
-<p>How to uninstall cleanly: uninstalling the Store app does not remove a few things Invisibly set up. These are the scheduled task named InvisiblyDaemon, any Windows Firewall rules Invisibly added (names starting TS-Block- or Invisibly block IP; the botnet address rules remove themselves after 24 hours, the others stay until removed), a Windows Firewall rule whose scope the open-port guard narrowed (Undo, or switching the guard off, puts it back), any small hook files the secret-leak guard added inside your git projects (switch the guard off first and they are removed; if left, they keep checking commits for keys on their own until you delete the files pre-commit and post-commit in that project's .git/hooks folder, and your own earlier hook, if any, is kept beside them with the ending .invisibly-prev), the hidden file !0_invisibly_guard_do_not_edit.docx in your Documents, Desktop, Pictures and Downloads folders, the folder C:\ProgramData\Invisibly, and the reports folder C:\Users\your name\Invisibly. The project README on GitHub lists the exact copy and paste commands for an administrator PowerShell window. An in-app "Stop and clean up" button is planned and is not available yet.</p>
+<p>How to uninstall cleanly: uninstalling the Store app does not remove a few things Invisibly set up. These are the scheduled task named InvisiblyDaemon, any Windows Firewall rules Invisibly added (names starting TS-Block- or Invisibly block IP; the botnet address rules remove themselves after 24 hours, the others stay until removed), a Windows Firewall rule whose scope the open-port guard narrowed (Undo, or switching the guard off, puts it back), any small hook files the secret-leak guard added inside your git projects (switch the guard off first and they are removed; if left, they keep checking commits for keys on their own, and they remove themselves at your next commit once Invisibly has been gone for 60 days, handing your own earlier hook back; you can also delete the files pre-commit and post-commit in that project's .git/hooks folder, and your own earlier hook, if any, is kept beside them with the ending .invisibly-prev), the hidden file !0_invisibly_guard_do_not_edit.docx in your Documents, Desktop, Pictures and Downloads folders, the folder C:\ProgramData\Invisibly, and the reports folder C:\Users\your name\Invisibly. The project README on GitHub lists the exact copy and paste commands for an administrator PowerShell window. An in-app "Stop and clean up" button is planned and is not available yet.</p>
 <h2>5. Data Principal Rights</h2>
 <p>Under the DPDP Act, Data Principals (users) have the following rights:</p>
 <h3>5.1 Right to Access</h3>
