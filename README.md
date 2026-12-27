@@ -5,19 +5,16 @@ Your computer can be compromised without a single virus.
 **[Get it on the Microsoft Store](https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=github_readme)**
 
 ## The problem nobody is watching or solving
-This year there have been a series of cyber-attacks across the globe that hit major institutions and, indirectly, all of us. There was no virus warning, no ransom note, no file anyone could point at and say "that's what did it." Just a quiet change to one setting, and everything they'd built was gone.
+We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year. Much of today's security has moved into the cloud. But today's attacks don't need a virus. One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan. And an attacker's first move can be to cut that protection off from its cloud.
 
-Attacks get more frequent and more automated every year, and much of today's security has moved into the cloud. It asks a server what to do, sends information about your PC to be checked, and needs a connection to do its best work.
+That's why we built Invisibly: an offline, privacy-first endpoint integrity monitor for Windows. It watches your system's security settings and works on its own.
 
 ## The gap
-- Attackers often cut protection off from its cloud first. Blocking security websites and updates is a standard early step, and a PC that depends on the cloud is weakest at that moment.
+- Blocking security websites and updates is a standard early step for attackers, and a PC that depends on the cloud is weakest at that moment.
 - Your PC isn't always online: on a plane, on weak café Wi-Fi, in an outage, behind a locked-down network. Cloud protection quietly gets worse.
 - Cloud protection means sharing. Every lookup is a piece of your PC's information leaving your hands, a risk in itself for many people and small businesses.
 - A security setting doesn't need the cloud to be judged. Whether your firewall is on, your DNS is yours, or a new program starts with Windows can be answered on your own PC, instantly, with nothing sent anywhere.
 - It alerts you only on what needs a human decision: a new user account, a new remote-access tool, a new trusted certificate, a risky browser extension, a website on the known-bad list, a cleared event log, BitLocker or Secure Boot switched off.
-
-## The solution
-I built Invisibly, an offline and privacy-first, continuous endpoint integrity monitor for Windows. It protects and manages the internal security configuration of your system, and it works on its own.
 
 ## What makes Invisibly different
 - **It works with no internet, no account and no cloud.** Most security tools need a connection to do their best work.

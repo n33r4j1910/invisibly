@@ -187,8 +187,12 @@ footer a{margin:0 10px;color:var(--mute)}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.t-a,.t-b,.t-e,.t-f{grid-column:span 2}.t-a{grid-row:span 1}.rail{display:none}}
 @media(max-width:860px){
   .at-hero #c3d{opacity:.3}.at-hero #labels3d{opacity:0}
-  nav ul li.l{display:none}
-  .hero{align-items:flex-start;padding-top:96px}
+  nav .wrap{flex-direction:column;align-items:flex-start;height:auto;padding-top:8px;padding-bottom:2px}
+  .brand img{height:36px}
+  nav ul{width:100%;gap:20px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0 10px;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav li a{font-size:15px}
+  .hero{align-items:flex-start;padding-top:136px}
   .chap{align-items:flex-end;padding:40px 0 7vh}
   .panel{max-width:none}
   .vs,.tiers{grid-template-columns:1fr}
@@ -295,7 +299,8 @@ footer a{margin:0 10px;color:var(--mute)}
 <section class="s gap">
   <div class="wrap">
     <div class="center"><p class="eyebrow">The gap</p><h2 class="big">Antivirus checks files.<br>Attackers change settings.</h2>
-    <p class="sub">Once someone is in, the first moves are quiet ones. No virus file needed, so nothing for a file scanner to catch.</p></div>
+    <p class="sub">We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year. Much of today's security has moved into the cloud. But today's attacks don't need a virus. One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan. And an attacker's first move can be to cut that protection off from its cloud.</p>
+    <p class="sub" style="margin-top:14px">That's why we built Invisibly: an offline, privacy-first endpoint integrity monitor for Windows. It watches your system's security settings and works on its own.</p></div>
     <div class="vs">
       <div class="rv"><small>ANTIVIRUS</small><h3>Looks at files</h3><p>Is this program known to be bad?</p></div>
       <div class="iv rv"><small>INVISIBLY</small><h3>Looks at your settings</h3><p>Did something just switch off Defender, add a hidden start-up task, or change my internet settings?</p></div>
@@ -353,12 +358,12 @@ footer a{margin:0 10px;color:var(--mute)}
 <section class="s" id="faq" style="padding-top:20px">
   <div class="wrap" style="max-width:780px">
     <div class="center"><p class="eyebrow">Questions</p><h2 class="big">Straight answers</h2><p class="sub" style="margin-bottom:30px">The short version. The full list is on its own page.</p></div>
-    <details class="rv"><summary>Does it replace my antivirus?</summary><p>No. It doesn't scan your files for known viruses, so keep Windows Defender on. They work well side by side. Invisibly guards your settings and watches for suspicious behaviour.</p></details>
-    <details class="rv"><summary>Does it use the internet?</summary><p>Your protection doesn't depend on it. A few small things use it when it's there: a daily signed list of known bad websites, an optional safe-browsing lookup, a quick safety check around repairs, and updates for a few risky apps. The full list is in the privacy page.</p></details>
-    <details class="rv"><summary>What can it see?</summary><p>Settings and names only. Never your files, keystrokes, clipboard text or browsing. What it saves about your PC is encrypted on your PC.</p></details>
-    <details class="rv"><summary>Will it slow my PC down?</summary><p>It's built to stay out of the way. On my own PC it uses about 0.4% of the processor and 16 MB of memory.</p></details>
-    <details class="rv"><summary>What does it need to run?</summary><p>Windows 10 or 11 (64-bit). You approve one Windows prompt once to switch on full protection. Until then it shows "Limited protection": about half the checks can read your settings and nothing is repaired. No account is needed.</p></details>
-    <details class="rv"><summary>What if a fix is wrong?</summary><p>Every automatic fix can be undone, and if a fix ever breaks your internet it reverses itself.</p></details>
+    <details class="rv"><summary>Does it replace my antivirus?</summary><p>No. Keep Defender on. It checks your files. Invisibly checks your settings.</p></details>
+    <details class="rv"><summary>Does it use the internet?</summary><p>Not to protect you. A few small extras use it when it's there, like a daily list of bad websites. Nothing about you is sent.</p></details>
+    <details class="rv"><summary>What can it see?</summary><p>Settings and names only. Never your files, keystrokes, clipboard or browsing.</p></details>
+    <details class="rv"><summary>Will it slow my PC down?</summary><p>No. It uses about 30 MB of memory and under 1% of the processor.</p></details>
+    <details class="rv"><summary>What does it need to run?</summary><p>Windows 10 or 11 (64-bit). Approve one Windows prompt to switch on full protection. No account.</p></details>
+    <details class="rv"><summary>What if a fix is wrong?</summary><p>Every fix has an Undo, and a fix that breaks your internet reverses itself.</p></details>
     <p class="center" style="margin-top:30px"><a class="btn ghost" href="faq.html">See all questions</a></p>
   </div>
 </section>
