@@ -1,4 +1,5 @@
-// Landing page scene: ONE fixed 3D map behind the whole story. Scroll chapters drive its state.
+// Landing page scene: ONE fixed 3D scene behind the whole story. Scroll chapters drive its state.
+// Chapters: 0 cloud link cut, 1 rings appear (offline), 2 hero, 3 quiet, 4 change, 5 fixed, 6 offline, 7 protected.
 // three.js 0.185.0 (MIT) is vendored next to this file. No network, no tracking. Sample data only.
 import * as THREE from './three.module.min.js';
 
@@ -79,6 +80,9 @@ dots.forEach(d => {
   world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(pos.x, y0, pos.z), pos]), d.stemMat));
   d.pos = pos; d.phase = rnd() * 6.28; d.core = core;
   if (d.label === 'Defender real-time') hero = d;
+  if (d.label === 'Firewall' || d.label === 'Antivirus' || d.label === 'Defender real-time') {
+    d.lit = true; d.halo = sprite(0x4ade80, 2.2, 0); d.halo.position.copy(pos); world.add(d.halo);
+  }
 });
 
 // ---------- core ----------
@@ -100,6 +104,57 @@ function pulseWave(col) { waveT = 0; waveCol = col; wave.material.color.copy(col
 const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(6.0, 2), new THREE.MeshBasicMaterial({ color: 0xa78bfa, wireframe: true, transparent: true, opacity: 0, blending: add, depthWrite: false }));
 shell.position.y = 1.2; world.add(shell);
 
+// ---------- intro: a connected world whose cloud link gets cut ----------
+const fade = []; // {m, base, k}: everything in the intro fades with cur.intro
+const fadeItem = (m, base) => { const it = { m, base, k: 1 }; fade.push(it); return it; };
+const globe = new THREE.Group(); globe.position.y = 0.9; scene.add(globe);
+const gMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, wireframe: true, transparent: true, opacity: 0, blending: add, depthWrite: false });
+globe.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.7, 2), gMat)); fadeItem(gMat, 0.2);
+const CLOUD = new THREE.Vector3(3.4, 2.5, -1.2);
+const gNodes = [];
+for (let i = 0; i < 72; i++) {
+  const y = 1 - (i / 71) * 2, rr = Math.sqrt(1 - y * y), a = i * 2.399963;
+  const p = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr).multiplyScalar(2.7);
+  const g = sprite(0x60a5fa, 0.34, 0); g.position.copy(p); globe.add(g);
+  gNodes.push({ p, it: fadeItem(g.material, 0.85), ph: rnd() * 6.28 });
+}
+const cloudParts = [[0, 0, 1.9], [-0.9, -0.25, 1.4], [0.95, -0.3, 1.5], [0.2, 0.55, 1.2]].map(([x, y, sz]) => {
+  const c = sprite(0x93c5fd, sz, 0); c.position.set(CLOUD.x + x, CLOUD.y + y, CLOUD.z); scene.add(c); return { c, it: fadeItem(c.material, 0.8) };
+});
+const cloudCore = sprite(0xffffff, 0.5, 0); cloudCore.position.copy(CLOUD); scene.add(cloudCore); fadeItem(cloudCore.material, 0.9);
+// the 4 globe nodes that face the cloud get a link each
+const dir = CLOUD.clone().sub(globe.position).normalize();
+const linkNodes = gNodes.map((n, i) => ({ i, d: n.p.clone().normalize().dot(dir) })).sort((a, b) => b.d - a.d).slice(0, 4).map(o => gNodes[o.i]);
+const links = linkNodes.map(n => {
+  const mk = () => {
+    const m = new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0, blending: add, depthWrite: false });
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), m); scene.add(l);
+    return { l, m, it: fadeItem(m, 0.7) };
+  };
+  const pk = sprite(0xffffff, 0.2, 0); scene.add(pk);
+  return { n, a: mk(), b: mk(), pk, pkIt: fadeItem(pk.material, 0.95) };
+});
+const flash = sprite(0xff4d5e, 2.2, 0); scene.add(flash); const flashIt = fadeItem(flash.material, 1);
+const sa = new THREE.Vector3(), sb = new THREE.Vector3(), mid = new THREE.Vector3(), off = new THREE.Vector3();
+function setLine(o, p, q) { const a = o.l.geometry.attributes.position; a.setXYZ(0, p.x, p.y, p.z); a.setXYZ(1, q.x, q.y, q.z); a.needsUpdate = true; }
+// 0 = link up, 1 = cut. Cycles so the cut keeps happening while the visitor reads.
+function cutAt(t) { const c = (t % 9) / 9; return c < 0.4 ? 0 : c < 0.48 ? (c - 0.4) / 0.08 : c < 0.9 ? 1 : 1 - (c - 0.9) / 0.1; }
+function animateIntro(t) {
+  const cut = reduce ? 1 : cutAt(t);
+  globe.rotation.y = reduce ? 0.3 : Math.sin(t * 0.25) * 0.25; globe.updateMatrixWorld(true);
+  const col = BLUE.clone().lerp(RED, cut);
+  cloudParts.forEach(o => o.c.material.color.copy(C(0x93c5fd).lerp(GREY, cut)));
+  gNodes.forEach(n => { n.it.k = 0.7 + Math.sin(t * 1.6 + n.ph) * 0.3; });
+  links.forEach((o, k) => {
+    sa.copy(o.n.p).applyMatrix4(globe.matrixWorld); sb.copy(CLOUD).add(off.set((k - 1.5) * 0.35, (k % 2 ? 0.2 : -0.2), 0));
+    const gap = 0.16 * cut;
+    setLine(o.a, sa, mid.copy(sa).lerp(sb, 0.5 - gap)); setLine(o.b, mid.copy(sa).lerp(sb, 0.5 + gap), sb);
+    o.a.m.color.copy(col); o.b.m.color.copy(col); o.b.it.k = 1 - 0.6 * cut; o.a.it.k = 1 - 0.3 * cut;
+    const f = (t * 0.45 + k * 0.25) % 1; o.pk.position.copy(sa).lerp(sb, f); o.pkIt.k = cut > 0.05 ? 0 : 1;
+  });
+  flash.position.copy(sa).lerp(sb, 0.5); flashIt.k = reduce ? 0 : Math.max(0, 1 - Math.abs((t % 9) / 9 - 0.46) * 14);
+}
+
 // ---------- internet node (outside the rotating world) ----------
 const net = sprite(0x60a5fa, 0.9, 0.9); net.position.set(4.4, 2.0, -3.6); scene.add(net);
 const netCore = sprite(0xffffff, 0.24, 1); netCore.position.copy(net.position); scene.add(netCore);
@@ -112,32 +167,36 @@ function label(text, cls) { const el = document.createElement('div'); el.classNa
 const L = {
   hero: label('Defender real-time', ''),
   fw: label('Firewall', ''), av: label('Antivirus', ''), net: label('Network', ''),
-  web: label('Internet', 'blue'), shell: label('Saved data &middot; encrypted on this PC', 'violet'),
+  web: label('Internet', 'blue'), shell: label('Saved data, encrypted on this PC', 'violet'), cloud: label('Cloud protection', 'blue'),
 };
 const anchors = {};
 dots.forEach(d => { if (d.label === 'Firewall') anchors.fw = d; if (d.label === 'Antivirus') anchors.av = d; if (d.label === 'Network') anchors.net = d; });
 
 // ---------- chapter state ----------
-// 0 hero, 1 quiet, 2 change, 3 fixed, 4 offline, 5 private
+// 0 cloud cut, 1 rings appear, 2 hero, 3 quiet, 4 change, 5 fixed, 6 offline, 7 protected
+const V = { dx: 0.22, dy: 0, zoom: 0.8 };
+const base = { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, netShow: 1, intro: 0, map: 1, lit: 0, view: V };
 const S = [
-  { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, view: { dx: 0.25, dy: 0, zoom: 0.68 }, labels: ['fw', 'av'] },
-  { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, view: { dx: 0.22, dy: 0, zoom: 0.78 }, labels: ['fw', 'av', 'net', 'web'] },
-  { core: RED, heroCol: RED, ring: 0, shell: 0, net: 1, view: { dx: 0.22, dy: 0, zoom: 0.8 }, labels: ['hero'] },
-  { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, view: { dx: 0.22, dy: 0, zoom: 0.8 }, labels: ['hero'] },
-  { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, view: { dx: 0.22, dy: 0, zoom: 0.8 }, labels: ['fw', 'av', 'net'] },
-  { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, view: { dx: 0.22, dy: 0, zoom: 0.8 }, labels: ['fw', 'av', 'net'] },
+  { ...base, intro: 1, map: 0, netShow: 0, net: 0, view: { dx: 0.22, dy: 0, zoom: 0.82 }, labels: ['cloud'] },
+  { ...base, net: 0, labels: ['web'] },
+  { ...base, view: { dx: 0.25, dy: 0, zoom: 0.68 }, labels: ['fw', 'av'] },
+  { ...base, view: { dx: 0.22, dy: 0, zoom: 0.78 }, labels: ['fw', 'av', 'net', 'web'] },
+  { ...base, core: RED, heroCol: RED, labels: ['hero'] },
+  { ...base, labels: ['hero'] },
+  { ...base, labels: ['fw', 'av', 'net'] },
+  { ...base, lit: 1, labels: ['fw', 'av', 'hero'] },
 ];
-let target = 0, cur = { core: GREEN.clone(), heroCol: GREEN.clone(), ring: 0, shell: 0, net: 1, dx: 0.2, dy: 0, zoom: 1 };
+let target = 0, cur = { core: GREEN.clone(), heroCol: GREEN.clone(), ring: 0, shell: 0, net: 0, netShow: 0, intro: 1, map: 0, lit: 0, dx: 0.2, dy: 0, zoom: 1 };
 function setChapter(n) {
-  n = Math.max(0, Math.min(5, n | 0)); if (n === target) return;
+  n = Math.max(0, Math.min(7, n | 0)); if (n === target) return;
   const prev = target; target = n;
-  if (n === 2) pulseWave(RED); else if (n === 3 && prev === 2) pulseWave(GREEN);
+  if (n === 4) pulseWave(RED); else if (n === 5 && prev === 4) pulseWave(GREEN);
   if (reduce) snap();
   place(); // refresh label visibility
 }
 window.addEventListener('chapter', e => setChapter(e.detail));
 function snap() {
-  const s = S[target]; cur.core.copy(s.core); cur.heroCol.copy(s.heroCol); cur.ring = s.ring; cur.shell = s.shell; cur.net = s.net;
+  const s = S[target]; cur.core.copy(s.core); cur.heroCol.copy(s.heroCol); cur.ring = s.ring; cur.shell = s.shell; cur.net = s.net; cur.netShow = s.netShow; cur.intro = s.intro; cur.map = s.map; cur.lit = s.lit;
   cur.dx = s.view.dx; cur.zoom = s.view.zoom; apply(0); if (!raf) draw();
 }
 
@@ -155,8 +214,8 @@ function resize() {
 addEventListener('resize', resize); resize();
 function view() {
   const s = S[target].view;
-  const dx = narrow ? 0 : s.dx, dy = narrow ? (target === 0 ? -0.2 : -0.16) : s.dy; // fraction of the screen
-  return { dx, dy, zoom: narrow ? s.zoom * 1.02 : s.zoom };
+  const dx = narrow ? 0 : s.dx, dy = narrow ? (target === 0 ? -0.2 : target === 2 ? -0.2 : -0.16) : s.dy; // fraction of the screen
+  return { dx, dy, zoom: narrow ? s.zoom * (target === 0 ? 0.72 : 1.02) : s.zoom };
 }
 
 // ---------- per-frame ----------
@@ -166,6 +225,7 @@ function apply(t) {
   const s = S[target], k = reduce ? 1 : 0.07;
   cur.core.lerp(s.core, k); cur.heroCol.lerp(s.heroCol, k * 1.6);
   cur.ring += (s.ring - cur.ring) * k; cur.shell += (s.shell - cur.shell) * k; cur.net += (s.net - cur.net) * k;
+  cur.netShow += (s.netShow - cur.netShow) * k; cur.intro += (s.intro - cur.intro) * k; cur.map += (s.map - cur.map) * k; cur.lit += (s.lit - cur.lit) * k;
   const vw = view(); cur.dx += (vw.dx - cur.dx) * k; cur.dy += ((vw.dy || 0) - cur.dy) * k; cur.zoom += (vw.zoom - cur.zoom) * k;
 
   coreMat.color.copy(cur.core).lerp(C(0xffffff), 0.35); coreGlow.material.color.copy(cur.core);
@@ -173,8 +233,21 @@ function apply(t) {
   shell.material.opacity = cur.shell * 0.12;
   hero.col.copy(cur.heroCol); hero.glow.material.color.copy(cur.heroCol); hero.stemMat.color.copy(cur.heroCol);
   const hot = hero.col.r > 0.7 ? 1 : 0;
-  hero.glow.scale.setScalar(0.52 + hot * (0.3 + Math.sin(t * 7) * 0.1));
-  net.material.color.copy(BLUE).lerp(GREY2, 1 - cur.net); netLine.material.opacity = 0.08 + 0.47 * cur.net; net.material.opacity = 0.5 + 0.4 * cur.net;
+  hero.glow.scale.setScalar(0.52 + hot * (0.3 + Math.sin(t * 7) * 0.1) + cur.lit * 0.45);
+  // intro scene and map reveal
+  const showIntro = cur.intro > 0.01; globe.visible = showIntro; flash.visible = showIntro; cloudCore.visible = showIntro;
+  links.forEach(o => { o.a.l.visible = o.b.l.visible = o.pk.visible = showIntro; });
+  cloudParts.forEach(o => { o.c.visible = showIntro; });
+  if (showIntro) { animateIntro(t); fade.forEach(f => { f.m.opacity = f.base * f.k * cur.intro; }); }
+  world.visible = cur.map > 0.02; world.scale.setScalar(Math.max(0.001, cur.map));
+  // lit protections: firewall, antivirus and Defender glow together
+  dots.forEach(d => {
+    if (!d.lit) return;
+    d.halo.material.opacity = cur.lit * (0.6 + Math.sin(t * 3 + d.phase) * 0.25); d.halo.scale.setScalar(2.0 + cur.lit * 0.5 + Math.sin(t * 3 + d.phase) * 0.25 * cur.lit);
+    if (d !== hero) d.glow.scale.setScalar(0.52 + cur.lit * 0.5);
+    d.core.scale.setScalar(0.17 + cur.lit * 0.12); d.stemMat.opacity = 0.3 + cur.lit * 0.6;
+  });
+  net.material.color.copy(BLUE).lerp(GREY2, 1 - cur.net); netLine.material.opacity = (0.08 + 0.47 * cur.net) * cur.netShow; net.material.opacity = (0.5 + 0.4 * cur.net) * cur.netShow; netCore.material.opacity = cur.netShow; net.visible = netCore.visible = netLine.visible = cur.netShow > 0.03;
   netLine.material.color.copy(BLUE).lerp(GREY2, 1 - cur.net);
   // wave
   if (waveT >= 0) { waveT += 0.02; const e = Math.min(1, waveT); wave.scale.setScalar(0.2 + e * 2.6); wave.material.opacity = (1 - e) * 0.9; if (e >= 1) { waveT = -1; wave.material.opacity = 0; } }
@@ -191,16 +264,20 @@ function place() {
     const w = el.offsetWidth + 14, x = Math.max(4, Math.min((v.x * 0.5 + 0.5) * W + 10, W - w));
     el.style.transform = `translate(${x}px, ${(-v.y * 0.5 + 0.5) * H}px) translateY(-50%)`; el.style.opacity = v.z < 1 ? 1 : 0;
   };
-  const hot = target === 2;
-  L.hero.className = 'lb ' + (hot ? 'red' : ''); L.hero.querySelector('b').textContent = hot ? 'Defender real-time · switched off' : target === 3 ? 'Defender real-time · back on' : 'Defender real-time';
+  const hot = target === 4;
+  L.hero.className = 'lb ' + (hot ? 'red' : ''); L.hero.querySelector('b').textContent = hot ? 'Defender real-time: switched off' : target === 5 ? 'Defender real-time: back on' : 'Defender real-time';
   set(L.hero, 'hero', hero.pos); set(L.fw, 'fw', anchors.fw.pos); set(L.av, 'av', anchors.av.pos); set(L.net, 'net', anchors.net.pos);
   // outside the world: projected without the world matrix
   const outside = (el, key, pos) => { if (!vis.has(key) || (narrow && key === 'web')) { el.style.opacity = 0; return; } v.copy(pos).project(camera);
     const w = el.offsetWidth + 14, x = Math.max(4, Math.min((v.x * 0.5 + 0.5) * W + 10, W - w));
     el.style.transform = `translate(${x}px, ${(-v.y * 0.5 + 0.5) * H}px) translateY(-50%)`; el.style.opacity = v.z < 1 ? 1 : 0; };
-  L.web.className = 'lb ' + (target === 4 ? 'grey' : 'blue'); L.web.querySelector('b').textContent = target === 4 ? 'Internet: off. Still watching.' : 'Internet';
+  const off = target === 1 || target === 6;
+  L.web.className = 'lb ' + (off ? 'grey' : 'blue'); L.web.querySelector('b').textContent = target === 6 ? 'Internet: off. Still watching.' : target === 1 ? 'No cloud needed' : 'Internet';
   outside(L.web, 'web', net.position);
   outside(L.shell, 'shell', new THREE.Vector3(0, -0.1, 6.5));
+  const cutOn = (reduce ? 1 : cutAt((performance.now() - t0) / 1000)) > 0.5;
+  L.cloud.className = 'lb ' + (cutOn ? 'red' : 'blue'); L.cloud.querySelector('b').textContent = cutOn ? 'Cloud protection: cut off' : 'Cloud protection';
+  outside(L.cloud, 'cloud', CLOUD);
 }
 function draw(now) {
   const t = ((now || performance.now()) - t0) / 1000;
@@ -210,7 +287,7 @@ function draw(now) {
     sweep.rotation.z = -t * 0.9; core.rotation.y = t * 0.5; core.rotation.x = t * 0.3;
     const p = 1 + Math.sin(t * 2) * 0.08; coreGlow.scale.set(3.1 * p, 3.1 * p, 1);
     shell.rotation.y = t * 0.05;
-    dots.forEach(d => { if (d !== hero) d.glow.material.opacity = 0.75 + Math.sin(t * 1.6 + d.phase) * 0.25; });
+    dots.forEach(d => { if (d !== hero) d.glow.material.opacity = (0.75 + Math.sin(t * 1.6 + d.phase) * 0.25) * (d.lit ? 1 : 1 - 0.55 * cur.lit); });
     net.scale.setScalar(0.9 * (1 + Math.sin(t * 2.4) * 0.08 * cur.net));
   }
   apply(t); world.updateMatrixWorld(true); renderer.render(scene, camera); place();

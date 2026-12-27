@@ -88,7 +88,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,var(--green),var(--blue
 .lead{color:var(--mute);font-size:22.5px;max-width:520px;margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
-.trust li:before{content:"\2713";color:var(--green);font-weight:800;margin-right:8px}
+.trust li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:9px;vertical-align:middle}
 .scroll{margin-top:46px;display:inline-flex;align-items:center;gap:12px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .scroll b{display:block;width:1px;height:38px;background:linear-gradient(var(--green),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -100,6 +100,7 @@ h1 em{font-style:normal;background:linear-gradient(95deg,var(--green),var(--blue
 /* ---------- story ---------- */
 .chap{min-height:100vh;display:flex;align-items:center;padding:60px 0}
 .chap .wrap{width:100%;max-width:1240px}
+.panel.wide{max-width:560px}.panel.wide p{font-size:19px;line-height:1.6}
 .panel{max-width:460px;background:#060b16c7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:22px;padding:30px 30px 28px;box-shadow:0 30px 80px #0009}
 .num{font:600 12px var(--mono);letter-spacing:.16em;color:var(--mute);margin:0 0 16px}
 .num b{color:var(--green)}
@@ -141,7 +142,6 @@ h2.big{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;m
 .chips li{font:600 12.5px var(--mono);letter-spacing:.02em;color:#c7d3ea;border:1px solid var(--line2);background:#0a1020;border-radius:99px;padding:7px 14px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .grid4 .tile{padding:22px}
-.ctx{color:rgba(214,228,250,.78);font-size:16px;line-height:1.6;max-width:640px;margin:18px 0 0}
 @media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}}
 .sw{display:grid;gap:11px;margin-top:22px;max-width:360px}
@@ -162,14 +162,14 @@ h2.big{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;m
 .tier h3{margin:0;font-size:26px}.tier .for{color:var(--mute);margin:4px 0 20px}
 .tier ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
 .tier li{padding-left:28px;position:relative;font-size:17px}
-.tier li:before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
-.tier li.no{color:#6b7a99}.tier li.no:before{content:"\2013";color:#6b7a99}
+.tier li:before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.tier li.no{color:#6b7a99}.tier li.no:before{background:none;border:1.5px solid #6b7a99;box-sizing:border-box}
 
 details{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;padding:0 22px}
 summary{padding:19px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:14px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--green);font-size:22px;line-height:1}
-details[open] summary:after{content:"\2212"}
+details[open] summary:after{content:"-"}
 details p{margin:0 0 19px;color:var(--mute);font-size:17.5px}
 .layer{text-align:center;max-width:760px;margin:0 auto;padding:10px 0}
 .layer .eyebrow{justify-content:center}
@@ -196,6 +196,7 @@ footer a{margin:0 10px;color:var(--mute)}
   .hero{align-items:flex-start;padding-top:136px}
   .chap{align-items:flex-end;padding:40px 0 7vh}
   .panel{max-width:none}
+  .panel.wide p{font-size:16.5px;line-height:1.55}.panel{padding:22px 22px 20px}
   .vs,.tiers{grid-template-columns:1fr}
   section.s{padding:68px 0}
   .lead{font-size:17.5px}
@@ -229,23 +230,35 @@ footer a{margin:0 10px;color:var(--mute)}
 </nav>
 
 <div class="rail" id="rail" aria-label="Story chapters">
-  <button data-go="0" aria-label="Start"><span>Start</span></button>
-  <button data-go="1" aria-label="All quiet"><span>All quiet</span></button>
-  <button data-go="2" aria-label="Something changes"><span>Something changes</span></button>
-  <button data-go="3" aria-label="It puts it back"><span>It puts it back</span></button>
-  <button data-go="4" aria-label="No internet"><span>No internet</span></button>
-  <button data-go="5" aria-label="Your data stays yours"><span>Your data stays yours</span></button>
+  <button data-go="0" aria-label="The problem"><span>The problem</span></button>
+  <button data-go="1" aria-label="The answer"><span>The answer</span></button>
+  <button data-go="2" aria-label="Start"><span>Start</span></button>
+  <button data-go="3" aria-label="It learns what's normal"><span>Learns what's normal</span></button>
+  <button data-go="4" aria-label="Something changes"><span>Something changes</span></button>
+  <button data-go="5" aria-label="It puts it back"><span>It puts it back</span></button>
+  <button data-go="6" aria-label="No internet"><span>No internet</span></button>
+  <button data-go="7" aria-label="Your data stays on your PC"><span>Your data stays on your PC</span></button>
 </div>
 
 <main id="top">
 <div id="scene-zone">
-  <header class="hero" data-ch="0">
+  <article class="chap" id="c0" data-ch="0"><div class="wrap"><div class="panel wide rv">
+      <p class="num"><b>THE PROBLEM</b></p>
+      <p>We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year. Much of today's security has moved into the cloud. But today's attacks don't need a virus. One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan. And an attacker's first move can be to cut that protection off from its cloud.</p>
+    </div></div></article>
+
+  <article class="chap" data-ch="1"><div class="wrap"><div class="panel wide rv">
+      <p class="num"><b>THE ANSWER</b></p>
+      <h2>That's why we built Invisibly.</h2>
+      <p>An offline, privacy-first endpoint integrity monitor for Windows. It watches your system's security settings and works on its own.</p>
+    </div></div></article>
+
+  <header class="hero" data-ch="2">
     <div class="wrap">
       <div class="copy">
-        <p class="eyebrow">Quiet security for Windows</p>
+        <p class="eyebrow">Security for Windows</p>
         <h1>Your PC can be hacked without <em>a single virus.</em></h1>
         <p class="lead">Invisibly watches the part antivirus doesn't: your Windows settings. When something changes them, it tells you in plain words, and it can put them back.</p>
-        <p class="ctx">We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year. Much of today's security has moved into the cloud. But today's attacks don't need a virus. One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan. And an attacker's first move can be to cut that protection off from its cloud. That's why we built Invisibly: an offline, privacy-first endpoint integrity monitor for Windows. It watches your system's security settings and works on its own.</p>
         <div class="cta">
           <a class="btn" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_hero">Get it on the Microsoft Store</a>
           <a class="btn ghost" href="#watches">Skip the tour</a>
@@ -259,38 +272,38 @@ footer a{margin:0 10px;color:var(--mute)}
   </header>
 
   <div id="story">
-    <article class="chap" id="c1" data-ch="1"><div class="wrap"><div class="panel rv">
+    <article class="chap" id="c1" data-ch="3"><div class="wrap"><div class="panel rv">
       <p class="num"><b>01</b> / 05</p>
-      <h2>All quiet.</h2>
+      <h2>It learns what's normal.</h2>
       <p>Invisibly learns what your PC looks like when it's healthy: 59 checks across 6 rings. Whatever is already there is accepted quietly, so there's no flood of alarms on day one.</p>
       <p>Then it stays silent. You only hear from it when something changes.</p>
     </div></div></article>
 
-    <article class="chap" data-ch="2"><div class="wrap"><div class="panel rv">
+    <article class="chap" data-ch="4"><div class="wrap"><div class="panel rv">
       <p class="num"><b>02</b> / 05</p>
       <h2>Something changes.</h2>
       <p>A program quietly switches off Defender's real-time protection. There's no virus file to catch, just one setting flipped, which is the kind of move an attacker makes after they're in.</p>
       <div class="evt bad"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff5d6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>Needs a look</b>Windows Defender's real-time protection was switched off.</div></div>
     </div></div></article>
 
-    <article class="chap" data-ch="3"><div class="wrap"><div class="panel rv">
+    <article class="chap" data-ch="5"><div class="wrap"><div class="panel rv">
       <p class="num"><b>03</b> / 05</p>
       <h2>It puts it back.</h2>
       <p>Invisibly switches the protection back on and tells you what it did. Every fix has an Undo, and if a fix ever breaks your internet, it reverses itself.</p>
       <div class="evt good"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>Fixed</b>Defender's real-time protection is back on. You can undo this.</div></div>
     </div></div></article>
 
-    <article class="chap" data-ch="4"><div class="wrap"><div class="panel rv">
+    <article class="chap" data-ch="6"><div class="wrap"><div class="panel rv">
       <p class="num"><b>04</b> / 05</p>
-      <h2>No internet? No problem.</h2>
+      <h2>Works with no internet.</h2>
       <p>Your protection doesn't depend on a connection. No account, no cloud. If your Wi-Fi drops, or you never connect at all, it keeps watching.</p>
       <p>A few small extras use the internet when it's there, like the daily list of bad websites and optional updates. Nothing depends on them.</p>
       <div class="evt info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><path d="M3 3l18 18"/></svg><div><b>Offline</b>Still watching all 59 checks.</div></div>
     </div></div></article>
 
-    <article class="chap" data-ch="5"><div class="wrap"><div class="panel rv">
+    <article class="chap" data-ch="7"><div class="wrap"><div class="panel rv">
       <p class="num"><b>05</b> / 05</p>
-      <h2>Your data stays yours.</h2>
+      <h2>Your data stays on your PC.</h2>
       <p>Invisibly reads settings and names only. Never your files, keystrokes, clipboard or browsing. What it saves about your PC is sealed with AES-256-GCM and stays on your PC.</p>
       <div class="evt priv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><div><b>Sealed on this PC</b>Settings and names only, encrypted at rest.</div></div>
     </div></div></article>
@@ -311,7 +324,7 @@ footer a{margin:0 10px;color:var(--mute)}
 
 <section class="s" style="padding-bottom:0">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">Real examples</p><h2 class="big">A quiet takeover.</h2>
+    <div class="center"><p class="eyebrow">Real examples</p><h2 class="big">What a takeover looks like.</h2>
     <p class="sub">Windows shows at most a small icon for these. Invisibly flags each one.</p></div>
     <div class="grid4">
       <div class="tile rv"><h3>Remote Desktop turned on</h3><p>A classic sign someone already has a foothold. It lets a stranger control your PC from far away.</p></div>
@@ -324,14 +337,14 @@ footer a{margin:0 10px;color:var(--mute)}
 
 <section class="s" id="watches">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">What it watches</p><h2 class="big">What attackers change quietly.</h2>
+    <div class="center"><p class="eyebrow">What it watches</p><h2 class="big">What attackers change.</h2>
     <p class="sub">59 checks, each one reading settings and names only.</p>
     <ul class="chips" aria-label="Checks by group"><li>Network 20</li><li>Security controls 16</li><li>Persistence 6</li><li>Accounts 2</li><li>Hardware 4</li><li>Active attacks 7</li><li>Social engineering 4</li></ul></div>
     <div class="bento">
       <div class="tile t-a rv"><h3>Your security switches</h3><p>Defender, firewall and other Windows protections being turned off.</p>
         <div class="sw"><div>Defender real-time <i></i></div><div>Firewall <i></i></div><div>SmartScreen <i></i></div><div>Remote Desktop <i class="off"></i></div></div></div>
-      <div class="tile t-b rv"><h3>Sneaky start-up items</h3><p>New programs and scheduled tasks that start themselves.</p></div>
-      <div class="tile t-c rv"><h3>Network tricks</h3><p>Changed proxy and hosts-file settings that send you to the wrong place.</p></div>
+      <div class="tile t-b rv"><h3>New start-up items</h3><p>New programs and scheduled tasks that start themselves.</p></div>
+      <div class="tile t-c rv"><h3>Network changes</h3><p>Changed proxy and hosts-file settings that send you to the wrong place.</p></div>
       <div class="tile t-d rv"><h3>Itself</h3><p>Checks its own files haven't been tampered with.</p></div>
       <div class="tile t-e rv"><h3>Ransomware behaviour</h3><p>Rapid mass file changes in watched folders, so it can pause the damage early.</p>
         <div class="bars" aria-hidden="true"><u style="--h:90%"></u><u style="--h:55%"></u><u style="--h:100%"></u><u style="--h:70%"></u><u style="--h:85%"></u><u style="--h:45%"></u><u style="--h:95%"></u><u style="--h:60%"></u><u style="--h:80%"></u><u style="--h:50%"></u></div></div>
@@ -358,7 +371,7 @@ footer a{margin:0 10px;color:var(--mute)}
 
 <section class="s" id="faq" style="padding-top:20px">
   <div class="wrap" style="max-width:780px">
-    <div class="center"><p class="eyebrow">Questions</p><h2 class="big">Straight answers</h2><p class="sub" style="margin-bottom:30px">The short version. The full list is on its own page.</p></div>
+    <div class="center"><p class="eyebrow">Questions</p><h2 class="big">Questions and answers</h2><p class="sub" style="margin-bottom:30px">Short answers. The full list is on the FAQ page.</p></div>
     <details class="rv"><summary>Does it replace my antivirus?</summary><p>No. Keep Defender on. It checks your files. Invisibly checks your settings.</p></details>
     <details class="rv"><summary>Does it use the internet?</summary><p>Not to protect you. A few small extras use it when it's there, like a daily list of bad websites. Nothing about you is sent.</p></details>
     <details class="rv"><summary>What can it see?</summary><p>Settings and names only. Never your files, keystrokes, clipboard or browsing.</p></details>
@@ -386,7 +399,7 @@ footer a{margin:0 10px;color:var(--mute)}
 (function(){
   var chapters=[].slice.call(document.querySelectorAll("[data-ch]")), rail=document.getElementById("rail");
   var btns=[].slice.call(rail.querySelectorAll("button")), current=-1;
-  function mark(n){ if(n===current) return; current=n; document.documentElement.classList.toggle("at-hero", n===0);
+  function mark(n){ if(n===current) return; current=n; document.documentElement.classList.toggle("at-hero", n===2);
     btns.forEach(function(b,i){ b.setAttribute("aria-current", i===n ? "true":"false"); });
     window.dispatchEvent(new CustomEvent("chapter",{detail:n})); }
   if("IntersectionObserver" in window){
@@ -401,7 +414,7 @@ footer a{margin:0 10px;color:var(--mute)}
   mark(0);
 })();
 </script>
-<script type="module" src="assets/scene.js?v=3"></script>
+<script type="module" src="assets/scene.js?v=4"></script>
 <script>
 (function(){try{var m=/[?&]src=([a-z0-9_]{1,30})/i.exec(location.search),s=m?m[1].toLowerCase():sessionStorage.getItem("src");if(!s)return;sessionStorage.setItem("src",s);
 document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(function(a){a.href=a.href.replace(/cid=[a-z0-9_]+/i,"cid="+s)})}catch(e){}})();
