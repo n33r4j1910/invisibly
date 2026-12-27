@@ -248,6 +248,13 @@ html{color-scheme:dark;scroll-padding-top:84px}
 h1,h2{text-wrap:balance}
 @media(max-width:860px){nav li a{display:inline-block;padding:8px 0}}
 @media(max-width:560px){nav ul{gap:13px}nav li a{font-size:14px}}
+.panel.wide{max-width:660px;padding:40px 42px 38px}
+.panel.wide p{font-size:22px;line-height:1.55;color:#c3cee4;margin:0 0 18px}
+.panel.wide p.lede{font-size:28px;line-height:1.35;color:var(--text);font-weight:600;letter-spacing:-.01em}
+.panel.wide p.close{color:var(--text);font-weight:600}
+.panel.wide h2{font-size:clamp(34px,4.2vw,52px);margin:0 0 16px}
+.panel.wide .legend li{font-size:18px}
+@media(max-width:860px){.panel.wide{padding:24px 22px 22px}.panel.wide p{font-size:17px;margin:0 0 12px}.panel.wide p.lede{font-size:21px}.panel.wide h2{font-size:30px}.panel.wide .legend li{font-size:16px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Invisibly", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Invisibly watches the Windows settings antivirus ignores, works with no internet and no account, and puts back anything that changes without your say-so.", "url": "https://n33r4j1910.github.io/invisibly/", "downloadUrl": "https://apps.microsoft.com/detail/9NGJP1S28KSC", "image": "https://n33r4j1910.github.io/invisibly/assets/vision-hero.jpg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DeltaIQx LLP"}, "sameAs": ["https://github.com/n33r4j1910/invisibly"]}</script>
 </head>
@@ -287,13 +294,17 @@ h1,h2{text-wrap:balance}
 <div id="scene-zone">
   <article class="chap" id="c0" data-ch="0"><div class="wrap"><div class="panel wide rv">
       <p class="num"><b>THE PROBLEM</b></p>
-      <p>We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year. Much of today's security has moved into the cloud. But today's attacks don't need a virus. One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan. And an attacker's first move can be to cut that protection off from its cloud.</p>
+      <p class="lede">We live online, and cyber-attacks are getting more frequent, more automated and more dangerous every year.</p>
+      <p>Much of today's security has moved into the cloud. But today's attacks don't need a virus.</p>
+      <p>One quiet change, like a firewall switched off, a new startup program or your DNS pointed somewhere else, leaves antivirus nothing to scan.</p>
+      <p class="close">And an attacker's first move can be to cut that protection off from its cloud.</p>
     </div></div></article>
 
   <article class="chap" data-ch="1"><div class="wrap"><div class="panel wide rv">
       <p class="num"><b>THE ANSWER</b></p>
       <h2>That's why we built Invisibly.</h2>
-      <p>An offline, privacy-first endpoint integrity monitor for Windows. It watches your system's security settings and works on its own.</p>
+      <p class="lede">An offline, privacy-first endpoint integrity monitor for Windows.</p>
+      <p>It watches your system's security settings and works on its own.</p>
       <ul class="legend" aria-label="The 59 checks by group"><li><i style="background:#60a5fa"></i>Network 20</li><li><i style="background:#4ade80"></i>Security controls 16</li><li><i style="background:#38bdf8"></i>Active attacks 7</li><li><i style="background:#a78bfa"></i>Persistence 6</li><li><i style="background:#fbbf24"></i>Hardware 4</li><li><i style="background:#fb923c"></i>Social engineering 4</li><li><i style="background:#f472b6"></i>Accounts 2</li></ul>
     </div></div></article>
 
