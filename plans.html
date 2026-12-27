@@ -83,6 +83,8 @@ footer a{margin:0 10px;color:var(--mute)}
 .tier li:before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .tier li.no{color:#7c8aa6}.tier li.no:before{background:none;border:1.5px solid #6b7a99;box-sizing:border-box}
 @media(max-width:860px){.tiers{grid-template-columns:1fr}}
+.disc{max-width:860px;margin:0 auto 18px;color:var(--mute);font-size:14px;line-height:1.6;text-align:left}
+.disc b{color:var(--text)}
 /* ---------- one type system: one font, one description size, one label style ---------- */
 :root{--mono:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 h1,h2,h3{background:none;-webkit-text-stroke:0;filter:none;color:var(--text);text-shadow:none}
@@ -151,7 +153,8 @@ h1,h2{text-wrap:balance}
 </main>
 
 <footer>
-  <div class="wrap"><a href="threats.html">Threats</a><a href="plans.html">Plans</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="index.html">Home</a><br><br>
+  <div class="wrap"><p class="disc"><b>Please read.</b> Invisibly is built to help protect your PC and your privacy. It works quietly in the background, checks your settings for unwanted changes, and repairs or flags what it finds. No security tool can promise to catch everything. Invisibly can miss a threat or occasionally flag something harmless, so use your own judgment before you act on an alert, allow an item, or reset your baseline. If you aren't sure, check before you trust it. It supports good habits (updates, strong passwords, care with downloads and links) and doesn't replace them. It isn't a substitute for professional security advice or for backups of files you can't afford to lose. Use it alongside your antivirus, not instead of it.</p>
+  <a href="threats.html">Threats</a><a href="plans.html">Plans</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="index.html">Home</a><br><br>
   &copy; 2026 DeltaIQx LLP</div>
 </footer>
 <script>
