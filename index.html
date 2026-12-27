@@ -233,6 +233,11 @@ summary{font-size:18px;font-weight:700}
 .gap h2.big{margin-bottom:40px}
 .tile p.act{margin:8px 0 0;font-size:15px;line-height:1.45;color:#c7d3ea}
 .act b{display:block;color:var(--text);font-size:14px;letter-spacing:.04em}
+.closer{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.closer a{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;transition:border-color .25s,transform .25s}
+.closer a:hover,.closer a:focus-visible{border-color:#2f6b4c;transform:translateY(-3px)}
+.closer h3{margin:0 0 6px}.closer p{margin:0;color:#b9c6de}
+@media(max-width:860px){.closer{grid-template-columns:1fr}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:18px 0 0;padding:0}
 .legend li{display:flex;align-items:center;gap:8px;font-size:15px;color:#c7d3ea}
 .legend i{width:10px;height:10px;border-radius:50%;flex:none}
@@ -240,12 +245,13 @@ summary{font-size:18px;font-weight:700}
 html{color-scheme:dark;scroll-padding-top:84px}
 h1,h2{text-wrap:balance}
 @media(max-width:860px){nav li a{display:inline-block;padding:8px 0}}
+@media(max-width:560px){nav ul{gap:13px}nav li a{font-size:14px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Invisibly", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Invisibly watches the Windows settings antivirus ignores, works with no internet and no account, and puts back anything that changes without your say-so.", "url": "https://n33r4j1910.github.io/invisibly/", "downloadUrl": "https://apps.microsoft.com/detail/9NGJP1S28KSC", "image": "https://n33r4j1910.github.io/invisibly/assets/vision-hero.jpg", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "DeltaIQx LLP"}, "sameAs": ["https://github.com/n33r4j1910/invisibly"]}</script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
-<a class="skip" href="#watches">Skip the tour</a>
+<a class="skip" href="#gap">Skip the story</a>
 
 <canvas id="c3d" aria-hidden="true"></canvas>
 <div id="labels3d" aria-hidden="true"></div>
@@ -254,8 +260,9 @@ h1,h2{text-wrap:balance}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Invisibly home"><img src="assets/logo.png" alt="Invisibly" height="44"></a>
     <ul>
-      <li class="l"><a href="#c1">The story</a></li>
-      <li class="l"><a href="#watches">What it watches</a></li>
+      <li class="l"><a href="#top">Home</a></li>
+      <li class="l"><a href="watches.html">What it watches</a></li>
+      <li class="l"><a href="threats.html">Threats</a></li>
       <li class="l"><a href="plans.html">Invisibly+</a></li>
       <li class="l"><a href="faq.html">FAQ</a></li>
       <li><a class="btn sm" href="https://apps.microsoft.com/detail/9NGJP1S28KSC?cid=site_nav" rel="noopener noreferrer">Get Invisibly</a></li>
@@ -343,7 +350,7 @@ h1,h2{text-wrap:balance}
 </div>
 
 <div class="ground">
-<section class="s gap">
+<section class="s gap" id="gap">
   <div class="wrap">
     <div class="center"><h2 class="big">Antivirus checks files.<br>Attackers change settings.</h2></div>
     <div class="vs">
@@ -353,51 +360,12 @@ h1,h2{text-wrap:balance}
   </div>
 </section>
 
-<section class="s" style="padding-bottom:0">
+<section class="s" style="padding-top:20px">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">Real examples</p><h2 class="big">What a takeover looks like.</h2>
-    <p class="sub">Windows shows at most a small icon for these. Invisibly flags each one.</p></div>
-    <div class="grid4">
-      <div class="tile rv"><h3>Remote Desktop turned on</h3><p>A classic sign someone already has a foothold. It lets a stranger control your PC from far away.</p></div>
-      <div class="tile rv"><h3>A rogue root certificate</h3><p>Lets an attacker read traffic you think is secure, and the padlock still shows.</p></div>
-      <div class="tile rv"><h3>DNS or hosts file redirected</h3><p>You type your bank's real address and land on a copy.</p></div>
-      <div class="tile rv"><h3>Something added to startup</h3><p>A task or service is how a bad program keeps coming back after a reboot.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="watches">
-  <div class="wrap">
-    <div class="center"><p class="eyebrow">What it watches</p><h2 class="big">What attackers change.</h2>
-    <p class="sub">59 checks, each one reading settings and names only.</p>
-    <ul class="chips" aria-label="Checks by group"><li>Network 20</li><li>Security controls 16</li><li>Persistence 6</li><li>Accounts 2</li><li>Hardware 4</li><li>Active attacks 7</li><li>Social engineering 4</li></ul></div>
-    <div class="bento">
-      <div class="tile t-a rv"><h3>Your security switches</h3><p>Defender, firewall and other Windows protections being turned off.</p>
-        <div class="sw"><div>Defender real-time <i></i></div><div>Firewall <i></i></div><div>SmartScreen <i></i></div><div>Remote Desktop <i class="off"></i></div></div></div>
-      <div class="tile t-b rv"><h3>New start-up items</h3><p>New programs and scheduled tasks that start themselves.</p></div>
-      <div class="tile t-c rv"><h3>Network changes</h3><p>Changed proxy and hosts-file settings that send you to the wrong place.</p></div>
-      <div class="tile t-d rv"><h3>Its own files</h3><p>Checks its own files haven't been tampered with.</p></div>
-      <div class="tile t-e rv"><h3>Ransomware behaviour</h3><p>Rapid mass file changes in watched folders, so it can pause the damage early.</p>
-        <div class="bars" aria-hidden="true"><u style="--h:90%"></u><u style="--h:55%"></u><u style="--h:100%"></u><u style="--h:70%"></u><u style="--h:85%"></u><u style="--h:45%"></u><u style="--h:95%"></u><u style="--h:60%"></u><u style="--h:80%"></u><u style="--h:50%"></u></div></div>
-      <div class="tile t-f rv"><h3>Public Wi-Fi</h3><p>Ghost Mode hides your PC from strangers on caf&eacute; and airport networks, then switches off when you're home.</p>
-        <div class="wifi"><span>Caf&eacute; Wi-Fi</span><span class="on">Ghost Mode on</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="behaviour" style="padding-top:20px">
-  <div class="wrap">
-    <div class="center"><p class="eyebrow">Behaviour guards</p><h2 class="big">It also watches what programs do.</h2>
-    <p class="sub">Settings are the main job. For a few specific attacks, these guards also watch behaviour. They run on your PC and work offline.</p></div>
-    <div class="grid4">
-      <div class="tile rv"><h3>Ransomware watch</h3><p>A hidden guard file touched, or 20+ file changes in 10 seconds, by an unsigned program.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Pauses the program</p></div>
-      <div class="tile rv"><h3>Secret-thief stop</h3><p>A program opening 3 or more of 5 fake secret files.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Freezes and ends it</p></div>
-      <div class="tile rv"><h3>Runaway-program stop</h3><p>150+ copies of a program in 15 seconds, 4 levels deep (a fork bomb).</p><p class="act"><b>Invisibly+</b> Freezes the chain, then ends it</p></div>
-      <div class="tile rv"><h3>Crypto-miner pause</h3><p>An unsigned, windowless program in a user-writable folder keeping the processor busy for 10 minutes.</p><p class="act"><b>Invisibly+</b> Pauses it</p></div>
-      <div class="tile rv"><h3>ClickFix stop</h3><p>A pasted command from the Windows Run box that downloads and runs something.</p><p class="act"><b>Invisibly</b> Timeline note</p><p class="act"><b>Invisibly+</b> Stops it as it starts</p></div>
-      <div class="tile rv"><h3>Download-script stop</h3><p>A .js, .vbs or .hta file opened from Downloads or Temp.</p><p class="act"><b>Invisibly</b> Timeline note</p><p class="act"><b>Invisibly+</b> Ends it</p></div>
-      <div class="tile rv"><h3>Known-bad site stop</h3><p>A lookup of a site on the signed bad-sites list, checked every 2 seconds.</p><p class="act"><b>Invisibly</b> Alert</p><p class="act"><b>Invisibly+</b> Blocks that name for 24 hours</p></div>
-      <div class="tile rv"><h3>Safe by design</h3><p>Signed programs and Windows itself are never paused. Everything paused can be resumed.</p></div>
+    <div class="closer">
+      <a class="rv" href="watches.html"><h3>What it watches</h3><p>59 checks in 7 groups, in plain words.</p></a>
+      <a class="rv" href="threats.html"><h3>Threats</h3><p>What it catches and what it does about it.</p></a>
+      <a class="rv" href="plans.html"><h3>Invisibly+</h3><p>Free detection. Invisibly+ adds the fixes.</p></a>
     </div>
   </div>
 </section>
@@ -411,7 +379,7 @@ h1,h2{text-wrap:balance}
 </section>
 
 <footer>
-  <div class="wrap"><a href="plans.html">Plans</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top</a><br><br>
+  <div class="wrap"><a href="threats.html">Threats</a><a href="plans.html">Plans</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="faq.html">FAQ</a><a href="https://github.com/n33r4j1910/invisibly" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top</a><br><br>
   &copy; 2026 DeltaIQx LLP</div>
 </footer>
 </div>
@@ -436,7 +404,7 @@ h1,h2{text-wrap:balance}
   mark(0);
 })();
 </script>
-<script type="module" src="assets/scene.js?v=8"></script>
+<script type="module" src="assets/scene.js?v=9"></script>
 <script>
 (function(){try{var m=/[?&]src=([a-z0-9_]{1,30})/i.exec(location.search),s=m?m[1].toLowerCase():sessionStorage.getItem("src");if(!s)return;sessionStorage.setItem("src",s);
 document.querySelectorAll('a[href*="apps.microsoft.com"]').forEach(function(a){a.href=a.href.replace(/cid=[a-z0-9_]+/i,"cid="+s)})}catch(e){}})();
