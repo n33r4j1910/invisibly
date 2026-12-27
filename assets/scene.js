@@ -37,7 +37,8 @@ const C = (h) => new THREE.Color(h);
 const GREEN = C(0x4ade80), RED = C(0xff4d5e), AMBER = C(0xfbbf24), BLUE = C(0x60a5fa), VIOLET = C(0xa78bfa), GREY = C(0x6b7a99), GREY2 = C(0xa9b6d3);
 
 // ---------- rings ----------
-const RINGS = [{ r: 1.25, c: 0x4ade80 }, { r: 2.1, c: 0x2dd4bf }, { r: 2.95, c: 0x60a5fa }, { r: 3.8, c: 0x818cf8 }, { r: 4.65, c: 0xa78bfa }, { r: 5.5, c: 0x4ade80 }];
+// one ring per group of checks: Accounts 2, Hardware 4, Social engineering 4, Persistence 6, Active attacks 7, Security controls 16, Network 20
+const RINGS = [{ r: 1.1, c: 0xf472b6 }, { r: 1.9, c: 0xfbbf24 }, { r: 2.7, c: 0xfb923c }, { r: 3.5, c: 0xa78bfa }, { r: 4.3, c: 0x38bdf8 }, { r: 5.1, c: 0x4ade80 }, { r: 5.9, c: 0x60a5fa }];
 const ringMats = [];
 RINGS.forEach((o, i) => {
   const m = new THREE.MeshBasicMaterial({ color: o.c, transparent: true, opacity: 0.75, side: THREE.DoubleSide, blending: add, depthWrite: false });
@@ -49,7 +50,7 @@ RINGS.forEach((o, i) => {
   ringMats.push({ m, dm, base: C(o.c) });
 });
 { // tick ring
-  const pts = [], R = 6.05;
+  const pts = [], R = 6.7;
   for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2, l = i % 5 === 0 ? 0.16 : 0.07;
     pts.push(new THREE.Vector3(Math.cos(a) * R, 0, Math.sin(a) * R), new THREE.Vector3(Math.cos(a) * (R + l), 0, Math.sin(a) * (R + l))); }
   world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x4a6aa8, transparent: true, opacity: 0.45 })));
@@ -59,11 +60,11 @@ RINGS.forEach((o, i) => {
 // ---------- 59 dots ----------
 let seed = 59;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const PER_RING = [5, 8, 10, 12, 13, 11];
+const PER_RING = [2, 4, 4, 6, 7, 16, 20];
 const dots = [];
 RINGS.forEach((o, ri) => { const n = PER_RING[ri];
   for (let k = 0; k < n; k++) dots.push({ ri, ang: (k / n) * Math.PI * 2 + rnd() * 0.4, r: o.r + (rnd() - 0.5) * 0.35, label: null }); });
-const NAMED = [[5, 205, 'Firewall'], [4, 150, 'Antivirus'], [1, 300, 'Defender real-time'], [2, 235, 'Network'], [3, 100, 'Programs & startup'], [5, 330, 'Web lookups']];
+const NAMED = [[5, 205, 'Firewall'], [5, 150, 'Antivirus'], [5, 300, 'Defender real-time'], [6, 235, 'Network'], [3, 100, 'Programs & startup'], [6, 330, 'Web lookups']];
 NAMED.forEach(([ri, deg, label]) => {
   let best = null, bd = 181;
   dots.forEach(d => { if (d.ri !== ri || d.label) return; const diff = Math.abs(((d.ang * 180 / Math.PI - deg + 540) % 360) - 180); if (diff < bd) { bd = diff; best = d; } });
@@ -90,7 +91,7 @@ const coreMat = new THREE.MeshBasicMaterial({ color: 0x86efac, wireframe: true, 
 const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), coreMat); core.position.y = 0.55; world.add(core);
 const coreGlow = sprite(0x4ade80, 3.1, 0.7); coreGlow.position.y = 0.55; world.add(coreGlow);
 const coreBright = sprite(0xffffff, 0.9, 0.9); coreBright.position.y = 0.55; world.add(coreBright);
-const sweep = new THREE.Mesh(new THREE.RingGeometry(0.1, 5.55, 64, 1, 0, 0.9),
+const sweep = new THREE.Mesh(new THREE.RingGeometry(0.1, 6.3, 64, 1, 0, 0.9),
   new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.09, side: THREE.DoubleSide, blending: add, depthWrite: false }));
 sweep.rotation.x = -Math.PI / 2; sweep.position.y = 0.4; world.add(sweep);
 
@@ -101,7 +102,7 @@ let waveT = -1, waveCol = RED;
 function pulseWave(col) { waveT = 0; waveCol = col; wave.material.color.copy(col); wave.position.set(hero.pos.x, hero.pos.y - 0.2, hero.pos.z); }
 
 // ---------- privacy shell ----------
-const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(6.0, 2), new THREE.MeshBasicMaterial({ color: 0xa78bfa, wireframe: true, transparent: true, opacity: 0, blending: add, depthWrite: false }));
+const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(6.8, 2), new THREE.MeshBasicMaterial({ color: 0xa78bfa, wireframe: true, transparent: true, opacity: 0, blending: add, depthWrite: false }));
 shell.position.y = 1.2; world.add(shell);
 
 // ---------- intro: a connected world whose cloud link gets cut ----------
@@ -163,27 +164,29 @@ const netLine = new THREE.Line(netLineGeo, new THREE.LineDashedMaterial({ color:
 netLine.computeLineDistances(); scene.add(netLine);
 
 // ---------- labels ----------
-function label(text, cls) { const el = document.createElement('div'); el.className = 'lb ' + (cls || ''); el.innerHTML = '<i></i><b>' + text + '</b>'; labelsEl.appendChild(el); return el; }
+function label(text, cls, pill) { const el = document.createElement('div'); el.className = 'lb ' + (cls || ''); el.innerHTML = '<i></i><b>' + text + '</b>' + (pill ? '<u class="pill"></u>' : ''); labelsEl.appendChild(el); return el; }
+function setPill(el, on, txt) { const u = el.querySelector('.pill'); if (u) { u.className = 'pill ' + (on ? 'on' : 'off'); u.textContent = txt; } }
 const L = {
   hero: label('Defender real-time', ''),
   fw: label('Firewall', ''), av: label('Antivirus', ''), net: label('Network', ''),
-  web: label('Internet', 'blue'), shell: label('Saved data, encrypted on this PC', 'violet'), cloud: label('Cloud protection', 'blue'),
+  web: label('Internet', 'blue', true), shell: label('Saved data, encrypted on this PC', 'violet'), cloud: label('Cloud protection', 'blue', true),
+  pc: label('Your PC', ''), core: label('Invisibly', '', true),
 };
 const anchors = {};
 dots.forEach(d => { if (d.label === 'Firewall') anchors.fw = d; if (d.label === 'Antivirus') anchors.av = d; if (d.label === 'Network') anchors.net = d; });
 
 // ---------- chapter state ----------
 // 0 cloud cut, 1 rings appear, 2 hero, 3 quiet, 4 change, 5 fixed, 6 offline, 7 protected
-const V = { dx: 0.22, dy: 0, zoom: 0.8 };
+const V = { dx: 0.22, dy: 0, zoom: 0.72 };
 const base = { core: GREEN, heroCol: GREEN, ring: 0, shell: 0, net: 1, netShow: 1, intro: 0, map: 1, lit: 0, view: V };
 const S = [
-  { ...base, intro: 1, map: 0, netShow: 0, net: 0, view: { dx: 0.22, dy: 0, zoom: 0.82 }, labels: ['cloud'] },
-  { ...base, net: 0, labels: ['web'] },
-  { ...base, view: { dx: 0.25, dy: 0, zoom: 0.68 }, labels: ['fw', 'av'] },
-  { ...base, view: { dx: 0.22, dy: 0, zoom: 0.78 }, labels: ['fw', 'av', 'net', 'web'] },
+  { ...base, intro: 1, map: 0, netShow: 0, net: 0, view: { dx: 0.22, dy: 0, zoom: 0.82 }, labels: ['cloud', 'pc'] },
+  { ...base, net: 0, labels: ['core', 'web'] },
+  { ...base, view: { dx: 0.25, dy: 0, zoom: 0.62 }, labels: ['fw', 'av'] },
+  { ...base, view: { dx: 0.22, dy: 0, zoom: 0.7 }, labels: ['fw', 'av', 'net', 'web'] },
   { ...base, core: RED, heroCol: RED, labels: ['hero'] },
   { ...base, labels: ['hero'] },
-  { ...base, labels: ['fw', 'av', 'net'] },
+  { ...base, net: 0, labels: ['core', 'web'] },
   { ...base, lit: 1, labels: ['fw', 'av', 'hero'] },
 ];
 let target = 0, cur = { core: GREEN.clone(), heroCol: GREEN.clone(), ring: 0, shell: 0, net: 0, netShow: 0, intro: 1, map: 0, lit: 0, dx: 0.2, dy: 0, zoom: 1 };
@@ -214,8 +217,8 @@ function resize() {
 addEventListener('resize', resize); resize();
 function view() {
   const s = S[target].view;
-  const dx = narrow ? 0 : s.dx, dy = narrow ? (target === 0 ? -0.2 : target === 2 ? -0.2 : -0.16) : s.dy; // fraction of the screen
-  return { dx, dy, zoom: narrow ? s.zoom * (target === 0 ? 0.72 : 1.02) : s.zoom };
+  const dx = narrow ? 0 : s.dx, dy = narrow ? (target === 0 ? -0.12 : target === 2 ? -0.2 : -0.16) : s.dy; // fraction of the screen
+  return { dx, dy, zoom: narrow ? s.zoom * (target === 0 ? 0.6 : 1.02) : s.zoom };
 }
 
 // ---------- per-frame ----------
@@ -272,11 +275,13 @@ function place() {
     const w = el.offsetWidth + 14, x = Math.max(4, Math.min((v.x * 0.5 + 0.5) * W + 10, W - w));
     el.style.transform = `translate(${x}px, ${(-v.y * 0.5 + 0.5) * H}px) translateY(-50%)`; el.style.opacity = v.z < 1 ? 1 : 0; };
   const off = target === 1 || target === 6;
-  L.web.className = 'lb ' + (off ? 'grey' : 'blue'); L.web.querySelector('b').textContent = target === 6 ? 'Internet: off. Still watching.' : target === 1 ? 'No cloud needed' : 'Internet';
+  L.web.className = 'lb ' + (off ? 'grey' : 'blue'); setPill(L.web, !off, off ? 'OFF' : 'ON');
+  setPill(L.core, true, 'ON'); set(L.core, 'core', core.position);
+  outside(L.pc, 'pc', new THREE.Vector3(0, -2.2, 0));
   outside(L.web, 'web', net.position);
   outside(L.shell, 'shell', new THREE.Vector3(0, -0.1, 6.5));
   const cutOn = (reduce ? 1 : cutAt((performance.now() - t0) / 1000)) > 0.5;
-  L.cloud.className = 'lb ' + (cutOn ? 'red' : 'blue'); L.cloud.querySelector('b').textContent = cutOn ? 'Cloud protection: cut off' : 'Cloud protection';
+  L.cloud.className = 'lb ' + (cutOn ? 'red' : 'blue'); setPill(L.cloud, !cutOn, cutOn ? 'OFF' : 'ON');
   outside(L.cloud, 'cloud', CLOUD);
 }
 function draw(now) {
